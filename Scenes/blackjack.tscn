@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c48kwskbdle8m"]
+
+[ext_resource type="Script" uid="uid://b68kov61ipxh1" path="res://blackjack.gd" id="1_45x14"]
+
+[node name="blackjack" type="Node2D" unique_id=1142110230]
+script = ExtResource("1_45x14")
