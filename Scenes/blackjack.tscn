@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://okusbttbeaqv" path="res://Scripts/Blackjack/state_machine.gd" id="2_gfdmn"]
 [ext_resource type="Script" uid="uid://cx8q2nt46n5db" path="res://Scripts/Blackjack/data.gd" id="2_xjpjw"]
+[ext_resource type="Script" uid="uid://d51f1odebc04" path="res://Scripts/Blackjack/player_turn_state.gd" id="3_xjpjw"]
 
 [node name="blackjack" type="Node2D" unique_id=1142110230]
 
@@ -9,6 +10,11 @@
 unique_name_in_owner = true
 script = ExtResource("2_xjpjw")
 
-[node name="StateMachine" type="Node" parent="." unique_id=724926937]
+[node name="StateMachine" type="Node" parent="." unique_id=724926937 node_paths=PackedStringArray("default_state")]
 script = ExtResource("2_gfdmn")
+default_state = NodePath("PlayerTurnState")
 metadata/_custom_type_script = "uid://okusbttbeaqv"
+
+[node name="PlayerTurnState" type="Node" parent="StateMachine" unique_id=785500800]
+script = ExtResource("3_xjpjw")
+metadata/_custom_type_script = "uid://d51f1odebc04"
