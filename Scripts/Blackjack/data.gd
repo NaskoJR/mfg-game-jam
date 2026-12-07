@@ -17,12 +17,13 @@ var enemy_value: int
 var player_cards: Array
 var player_value: int
 
-
+#picks a card from the deck and removes it
 func pick_card(current_deck: Array) -> String:
 	var temp = current_deck.pick_random()
 	current_deck.erase(temp)
 	return temp
 
+#gets individual card value. if ace return -1
 func get_card_value(card: String):
 	var value: int
 	match card:
@@ -33,3 +34,19 @@ func get_card_value(card: String):
 		_:
 			value = int(card)
 	return value
+
+#gets value of total hand
+func calculate_value(cards: Array) -> int: #im so fucking sorry for the nesting
+	var total := 0
+	for card in cards:
+		var card_value = get_card_value(card)
+		if card_value == -1: #card is an ace
+			if (21 - (total + 11)) >= 0:
+				total += 11
+			else:
+				total += 1
+		else:
+			total += card_value
+				
+	return total
+		
