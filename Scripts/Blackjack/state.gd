@@ -2,8 +2,7 @@ extends Node
 class_name State
 
 var state_machine: StateMachine
-var actor: Node3D
-var player: Node3D
+var data: Node
 	
 func update(_delta):
 	pass
