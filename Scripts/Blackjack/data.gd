@@ -51,3 +51,12 @@ func calculate_value(cards: Array) -> int: #im so fucking sorry for the nesting
 				
 	return total
 		
+func reset():
+	deck = CARDS
+
+	upcard = ""
+	hole_card = ""
+	enemy_cards = []
+	enemy_value = 0
+	player_cards = []
+	player_value = 0

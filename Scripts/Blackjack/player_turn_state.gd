@@ -31,7 +31,7 @@ func handle_hit():
 	data.player_value = data.calculate_value(data.player_cards)
 	
 	if len(data.player_cards) >= 5 and data.player_value <= 21:
-		state_machine.change_state()
+		state_machine.change_state(%PlayerLoseState)
 	pass
 	
 func handle_stand():
