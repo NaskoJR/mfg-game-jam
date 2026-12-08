@@ -27,7 +27,11 @@ func enter():
 	
 
 func handle_hit():
-	print("Ive hit!")
+	data.player_cards.append(data.pick_card(data.deck))
+	data.player_value = data.calculate_value(data.player_cards)
+	
+	if len(data.player_cards) >= 5 and data.player_value <= 21:
+		state_machine.change_state()
 	pass
 	
 func handle_stand():

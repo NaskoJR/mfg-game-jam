@@ -17,6 +17,7 @@ var enemy_value: int
 var player_cards: Array
 var player_value: int
 
+
 #picks a card from the deck and removes it
 func pick_card(current_deck: Array) -> String:
 	var temp = current_deck.pick_random()

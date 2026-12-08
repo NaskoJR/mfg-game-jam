@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cx8q2nt46n5db" path="res://Scripts/Blackjack/data.gd" id="2_xjpjw"]
 [ext_resource type="Script" uid="uid://d51f1odebc04" path="res://Scripts/Blackjack/player_turn_state.gd" id="3_xjpjw"]
 [ext_resource type="Script" uid="uid://ce823477jc30t" path="res://Scripts/Blackjack/enemy_turn_state.gd" id="4_05enk"]
+[ext_resource type="Script" uid="uid://brwyfdvpdvnls" path="res://Scripts/Blackjack/player_win_state.gd" id="5_uem5w"]
 
 [node name="blackjack" type="Node2D" unique_id=1142110230]
 
@@ -26,6 +27,10 @@ metadata/_custom_type_script = "uid://d51f1odebc04"
 unique_name_in_owner = true
 script = ExtResource("4_05enk")
 metadata/_custom_type_script = "uid://ce823477jc30t"
+
+[node name="PlayerWinState" type="Node" parent="StateMachine" unique_id=342811558]
+script = ExtResource("5_uem5w")
+metadata/_custom_type_script = "uid://brwyfdvpdvnls"
 
 [node name="HitButton" type="Button" parent="." unique_id=12956344]
 offset_right = 54.0
