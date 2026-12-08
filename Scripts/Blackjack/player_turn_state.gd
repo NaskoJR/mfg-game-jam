@@ -4,6 +4,7 @@ class_name PlayerTurnState
 @export var hit_button: Button
 @export var stand_button: Button
 
+
 func _ready() -> void:
 	hit_button.button_down.connect(handle_hit)
 	stand_button.button_down.connect(handle_stand)
@@ -30,5 +31,5 @@ func handle_hit():
 	pass
 	
 func handle_stand():
-	print("Ive stood!")
-	pass
+	state_machine.change_state(%EnemyTurnState)
+	
