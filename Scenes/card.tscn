@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://srsojtc0nmt8"]
+
+[ext_resource type="Script" uid="uid://b3tl571xrdebm" path="res://Scripts/Blackjack/card.gd" id="1_0qqmn"]
+
+[node name="card" type="Node2D" unique_id=1768626428]
+script = ExtResource("1_0qqmn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2112938784]
+unique_name_in_owner = true
