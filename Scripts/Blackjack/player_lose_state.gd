@@ -8,7 +8,9 @@ func _ready() -> void:
 	lose.connect(data.reset)
 	#lose.connect(card_spawner.reset())
 
+func enter():
+	print("I lost!")
+	lose.emit()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func update(_delta):
+	state_machine.change_state(%PlayerTurnState)

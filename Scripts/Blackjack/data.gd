@@ -7,7 +7,7 @@ const CARDS = [
   "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"
 ]
 
-var deck = CARDS
+var deck = CARDS.duplicate()
 
 var upcard: String
 var hole_card: String
@@ -52,8 +52,7 @@ func calculate_value(cards: Array) -> int: #im so fucking sorry for the nesting
 	return total
 		
 func reset():
-	deck = CARDS
-
+	deck = CARDS.duplicate()
 	upcard = ""
 	hole_card = ""
 	enemy_cards = []

@@ -5,3 +5,4 @@
 [node name="game" type="Node2D" unique_id=1365709050]
 
 [node name="blackjack" parent="." unique_id=1142110230 instance=ExtResource("1_ebmjs")]
+position = Vector2(351, 343)

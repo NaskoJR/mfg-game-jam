@@ -26,28 +26,34 @@ hit_button = NodePath("../../HitButton")
 stand_button = NodePath("../../StandButton")
 metadata/_custom_type_script = "uid://d51f1odebc04"
 
-[node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=492955906]
+[node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=492955906 node_paths=PackedStringArray("timer")]
 unique_name_in_owner = true
 script = ExtResource("4_05enk")
+timer = NodePath("Timer")
 metadata/_custom_type_script = "uid://ce823477jc30t"
+
+[node name="Timer" type="Timer" parent="StateMachine/EnemyTurnState" unique_id=1567840103]
+one_shot = true
 
 [node name="PlayerWinState" type="Node" parent="StateMachine" unique_id=342811558]
 unique_name_in_owner = true
 script = ExtResource("5_uem5w")
 metadata/_custom_type_script = "uid://brwyfdvpdvnls"
 
-[node name="PlayerLoseState" type="Node" parent="StateMachine" unique_id=1319221504]
+[node name="PlayerLostState" type="Node" parent="StateMachine" unique_id=1319221504]
 unique_name_in_owner = true
 script = ExtResource("6_n28d3")
 metadata/_custom_type_script = "uid://da7muen4bqlaa"
 
 [node name="HitButton" type="Button" parent="." unique_id=12956344]
-offset_right = 54.0
-offset_bottom = 31.0
+offset_right = 123.0
+offset_bottom = 58.0
 text = "Hit"
 
 [node name="StandButton" type="Button" parent="." unique_id=1114957362]
-offset_left = 59.0
-offset_right = 112.0
-offset_bottom = 31.0
+offset_left = 124.0
+offset_right = 259.0
+offset_bottom = 58.0
 text = "Stand"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=121811047]

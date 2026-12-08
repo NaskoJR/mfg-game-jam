@@ -1,12 +1,55 @@
 extends State
 class_name EnemyTurnState
 
+@export var timer: Timer
+var decision_time = 0.5
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	timer.timeout.connect(play)
 
+func enter():
+	timer.start(decision_time)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func play():	
+	
+	if data.enemy_value <= 17:
+		data.enemy_cards.append(data.pick_card(data.deck))
+		data.enemy_value = data.calculate_value(data.enemy_cards)
+	
+	print(data.enemy_value)		
+	
+	if len(data.enemy_cards) >= 5 and data.enemy_value <= 21:
+		state_machine.change_state(%PlayerLostState)
+		timer.stop()
+		return
+		
+	if data.enemy_value == data.player_value:
+		state_machine.change_state(%PlayerTurnState)
+		return
+	if data.enemy_value <= 21 and data.player_value <= 21:
+		if data.enemy_value < data.player_value:
+			state_machine.change_state(%PlayerWinState)
+			return
+		else:
+			state_machine.change_state(%PlayerLostState)
+			return
+	elif data.enemy_value > 21 and data.player_value > 21:
+		if data.enemy_value < data.player_value:
+			state_machine.change_state(%PlayerLostState)
+			return
+		else:
+			state_machine.change_state(%PlayerWinState)
+			return
+	elif data.enemy_value <= 21 and data.player_value > 21:
+		state_machine.change_state(%PlayerLostState)
+		return
+	elif data.enemy_value > 21 and data.player_value <= 21:
+		state_machine.change_state(%PlayerWinState)
+		return
+		
+	print(data.enemy_value)	
+	timer.start(decision_time)
+#		if bad_game:
+#			game = good
+#		jiggle_physics = True
+#		good_graphics = True

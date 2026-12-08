@@ -10,4 +10,8 @@ func _ready() -> void:
 	#win.connect(card_spawner.reset())
 
 func enter():
+	print("I won!")
 	win.emit()
+
+func update(_delta):
+	state_machine.change_state(%PlayerTurnState)
