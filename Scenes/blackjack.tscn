@@ -6,8 +6,49 @@
 [ext_resource type="Script" uid="uid://ce823477jc30t" path="res://Scripts/Blackjack/enemy_turn_state.gd" id="4_05enk"]
 [ext_resource type="Script" uid="uid://brwyfdvpdvnls" path="res://Scripts/Blackjack/player_win_state.gd" id="5_uem5w"]
 [ext_resource type="Script" uid="uid://da7muen4bqlaa" path="res://Scripts/Blackjack/player_lose_state.gd" id="6_n28d3"]
+[ext_resource type="Script" uid="uid://bshwybb5xx01p" path="res://Scripts/Blackjack/card_spawner.gd" id="7_0d6g7"]
 
 [node name="blackjack" type="Node2D" unique_id=1142110230]
+
+[node name="CardSpawner" type="Node2D" parent="." unique_id=121811047 node_paths=PackedStringArray("card_container")]
+script = ExtResource("7_0d6g7")
+card_container = NodePath("CardContainer")
+
+[node name="EnemyCardLocations" type="Node2D" parent="CardSpawner" unique_id=1352328475]
+position = Vector2(0, -242)
+
+[node name="location1" type="Marker2D" parent="CardSpawner/EnemyCardLocations" unique_id=341676375]
+position = Vector2(-200, 0)
+
+[node name="location2" type="Marker2D" parent="CardSpawner/EnemyCardLocations" unique_id=2039935784]
+position = Vector2(-100, 0)
+
+[node name="location3" type="Marker2D" parent="CardSpawner/EnemyCardLocations" unique_id=1591805999]
+
+[node name="location4" type="Marker2D" parent="CardSpawner/EnemyCardLocations" unique_id=2142848053]
+position = Vector2(100, 0)
+
+[node name="location5" type="Marker2D" parent="CardSpawner/EnemyCardLocations" unique_id=1148918824]
+position = Vector2(200, 0)
+
+[node name="PlayerCardLocations" type="Node2D" parent="CardSpawner" unique_id=713754286]
+position = Vector2(0, -12)
+
+[node name="location1" type="Marker2D" parent="CardSpawner/PlayerCardLocations" unique_id=1001204981]
+position = Vector2(-200, 0)
+
+[node name="location2" type="Marker2D" parent="CardSpawner/PlayerCardLocations" unique_id=1095860422]
+position = Vector2(-100, 0)
+
+[node name="location3" type="Marker2D" parent="CardSpawner/PlayerCardLocations" unique_id=887534132]
+
+[node name="location4" type="Marker2D" parent="CardSpawner/PlayerCardLocations" unique_id=668644040]
+position = Vector2(100, 0)
+
+[node name="location5" type="Marker2D" parent="CardSpawner/PlayerCardLocations" unique_id=393514234]
+position = Vector2(200, 0)
+
+[node name="CardContainer" type="Node" parent="CardSpawner" unique_id=777013154]
 
 [node name="Data" type="Node" parent="." unique_id=284836990]
 unique_name_in_owner = true
@@ -19,11 +60,12 @@ script = ExtResource("2_gfdmn")
 default_state = NodePath("PlayerTurnState")
 metadata/_custom_type_script = "uid://okusbttbeaqv"
 
-[node name="PlayerTurnState" type="Node" parent="StateMachine" unique_id=785500800 node_paths=PackedStringArray("hit_button", "stand_button")]
+[node name="PlayerTurnState" type="Node" parent="StateMachine" unique_id=785500800 node_paths=PackedStringArray("hit_button", "stand_button", "card_spawner")]
 unique_name_in_owner = true
 script = ExtResource("3_xjpjw")
 hit_button = NodePath("../../HitButton")
 stand_button = NodePath("../../StandButton")
+card_spawner = NodePath("../../CardSpawner")
 metadata/_custom_type_script = "uid://d51f1odebc04"
 
 [node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=492955906 node_paths=PackedStringArray("timer")]
@@ -35,25 +77,28 @@ metadata/_custom_type_script = "uid://ce823477jc30t"
 [node name="Timer" type="Timer" parent="StateMachine/EnemyTurnState" unique_id=1567840103]
 one_shot = true
 
-[node name="PlayerWinState" type="Node" parent="StateMachine" unique_id=342811558]
+[node name="PlayerWinState" type="Node" parent="StateMachine" unique_id=342811558 node_paths=PackedStringArray("card_spawner")]
 unique_name_in_owner = true
 script = ExtResource("5_uem5w")
+card_spawner = NodePath("../../CardSpawner")
 metadata/_custom_type_script = "uid://brwyfdvpdvnls"
 
-[node name="PlayerLostState" type="Node" parent="StateMachine" unique_id=1319221504]
+[node name="PlayerLostState" type="Node" parent="StateMachine" unique_id=1319221504 node_paths=PackedStringArray("card_spawner")]
 unique_name_in_owner = true
 script = ExtResource("6_n28d3")
+card_spawner = NodePath("../../CardSpawner")
 metadata/_custom_type_script = "uid://da7muen4bqlaa"
 
 [node name="HitButton" type="Button" parent="." unique_id=12956344]
-offset_right = 123.0
-offset_bottom = 58.0
+offset_left = -125.0
+offset_top = 64.0
+offset_right = -2.0
+offset_bottom = 122.0
 text = "Hit"
 
 [node name="StandButton" type="Button" parent="." unique_id=1114957362]
-offset_left = 124.0
-offset_right = 259.0
-offset_bottom = 58.0
+offset_left = 2.0
+offset_top = 64.0
+offset_right = 137.0
+offset_bottom = 122.0
 text = "Stand"
-
-[node name="Node2D" type="Node2D" parent="." unique_id=121811047]

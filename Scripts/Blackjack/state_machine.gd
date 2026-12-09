@@ -2,12 +2,15 @@ extends Node
 class_name StateMachine
 
 @export var default_state: State
+
 @onready var current_state = default_state
 
 func _ready() -> void:
 	for child in get_children():
 		child.data = %Data
 		child.state_machine = self
+
+			
 
 #Processing the virtual functions:
 func _process(delta: float) -> void:

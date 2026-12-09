@@ -3,7 +3,7 @@ class_name PlayerTurnState
 
 @export var hit_button: Button
 @export var stand_button: Button
-
+@export var card_spawner: Node2D
 
 func _ready() -> void:
 	await %StateMachine.ready
@@ -15,23 +15,29 @@ func enter():
 	stand_button.button_down.connect(handle_stand)
 	
 	data.upcard = data.pick_card(data.deck)
+	card_spawner.spawn_card("enemy", data.upcard)
+	
 	data.hole_card = data.pick_card(data.deck)
+	card_spawner.spawn_card("enemy", data.hole_card)
 	
 	data.enemy_cards = [data.upcard, data.hole_card]
 	data.enemy_value = data.calculate_value(data.enemy_cards)
 	
 	
 	data.player_cards = [data.pick_card(data.deck), data.pick_card(data.deck)]
+	card_spawner.spawn_card("player", data.player_cards[0])
+	card_spawner.spawn_card("player", data.player_cards[1])
 	data.player_value = data.calculate_value(data.player_cards)
 	
 
 	
-	print(data.player_value)
+	print("player value: " + str(data.player_value))
 	
 	
 
 func handle_hit():
 	data.player_cards.append(data.pick_card(data.deck))
+	card_spawner.spawn_card("player", data.player_cards[-1])
 	data.player_value = data.calculate_value(data.player_cards)
 	
 	if len(data.player_cards) >= 5 and data.player_value <= 21:
@@ -40,7 +46,7 @@ func handle_hit():
 	if data.player_value >= 21:
 		state_machine.change_state(%EnemyTurnState)
 		
-	print(data.player_value)
+	print("player value: " + str(data.player_value))
 	
 	
 	

@@ -16,7 +16,7 @@ func play():
 		data.enemy_cards.append(data.pick_card(data.deck))
 		data.enemy_value = data.calculate_value(data.enemy_cards)
 	
-	print(data.enemy_value)		
+	print("Enemy value: " + str(data.enemy_value))		
 	
 	if len(data.enemy_cards) >= 5 and data.enemy_value <= 21:
 		state_machine.change_state(%PlayerLostState)
@@ -47,7 +47,7 @@ func play():
 		state_machine.change_state(%PlayerWinState)
 		return
 		
-	print(data.enemy_value)	
+	
 	timer.start(decision_time)
 #		if bad_game:
 #			game = good

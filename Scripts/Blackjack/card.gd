@@ -5,5 +5,6 @@ var texture
 
 
 func _ready() -> void:
-	texture = load("res://Textures/Cards/" + type)
-	%Sprite2D.texture = texture
+	pass
+	#texture = load("res://Textures/Cards/" + type)
+	#%Sprite2D.texture = texture
