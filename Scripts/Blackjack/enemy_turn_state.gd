@@ -20,6 +20,7 @@ func play():
 	if data.enemy_value <= 17:
 		data.enemy_cards.append(data.pick_card(data.deck))
 		data.enemy_value = data.calculate_value(data.enemy_cards)
+		
 	
 	print("Enemy value: " + str(data.enemy_value))		
 	
