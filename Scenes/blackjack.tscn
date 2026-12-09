@@ -68,9 +68,10 @@ stand_button = NodePath("../../StandButton")
 card_spawner = NodePath("../../CardSpawner")
 metadata/_custom_type_script = "uid://d51f1odebc04"
 
-[node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=492955906 node_paths=PackedStringArray("timer")]
+[node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=492955906 node_paths=PackedStringArray("card_container", "timer")]
 unique_name_in_owner = true
 script = ExtResource("4_05enk")
+card_container = NodePath("../../CardSpawner/CardContainer")
 timer = NodePath("Timer")
 metadata/_custom_type_script = "uid://ce823477jc30t"
 

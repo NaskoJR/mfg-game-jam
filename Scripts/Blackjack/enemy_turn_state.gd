@@ -1,14 +1,19 @@
 extends State
 class_name EnemyTurnState
 
+@export var card_container: Node
 @export var timer: Timer
-var decision_time = 0.5
+var decision_time = 1.0
 
 func _ready() -> void:
 	timer.timeout.connect(play)
 
 func enter():
 	timer.start(decision_time)
+	for card in card_container.get_children():
+		if card.is_hole:
+
+			card.get_children()[0].texture = load("res://Textures/Cards/" + card.type + ".png")
 
 func play():	
 	

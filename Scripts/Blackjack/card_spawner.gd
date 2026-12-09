@@ -25,15 +25,14 @@ func spawn_card(side, value):
 	var new_card := card.instantiate()
 	if side == "player":
 		new_card.type = value
-		new_card.position = p_card_spawns[0].position
+		new_card.position = p_card_spawns[0].global_position
 		p_card_spawns.remove_at(0)
 		
 	elif side == "enemy":
 		if len(e_card_spawns) == 4:
-			new_card.type = "hole"
-		else:
-			new_card.type = value
-		new_card.position = e_card_spawns[0].position
+			new_card.is_hole = true
+		new_card.type = value
+		new_card.position = e_card_spawns[0].global_position
 		e_card_spawns.remove_at(0)
 	
 	card_container.add_child(new_card)
