@@ -14,7 +14,6 @@ func _ready() -> void:
 
 
 func reset():
-	print("reset!")
 	
 	for child in card_container.get_children():
 		child.queue_free()
