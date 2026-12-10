@@ -43,7 +43,8 @@ func spawn_card(side, value):
 	
 		new_card.position = deck_location.global_position
 		new_card.tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-		new_card.tween.tween_property(new_card, "position", e_card_spawns[0].global_position, 0.5)
+		if len(e_card_spawns):
+			new_card.tween.tween_property(new_card, "position", e_card_spawns[0].global_position, 0.5)
 	
 		#new_card.position = e_card_spawns[0].global_position
 		e_card_spawns.remove_at(0)
