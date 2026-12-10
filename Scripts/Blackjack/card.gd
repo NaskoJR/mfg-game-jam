@@ -4,6 +4,8 @@ var type: String
 var texture
 var is_hole: bool
 
+var tween: Tween
+
 func _ready() -> void:
 	if is_hole:
 		texture = load("res://Textures/Cards/" + "hole" + ".png")

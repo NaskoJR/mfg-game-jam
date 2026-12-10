@@ -10,9 +10,10 @@
 
 [node name="blackjack" type="Node2D" unique_id=1142110230]
 
-[node name="CardSpawner" type="Node2D" parent="." unique_id=121811047 node_paths=PackedStringArray("card_container")]
+[node name="CardSpawner" type="Node2D" parent="." unique_id=121811047 node_paths=PackedStringArray("card_container", "deck_location")]
 script = ExtResource("7_0d6g7")
 card_container = NodePath("CardContainer")
+deck_location = NodePath("DeckLocation")
 
 [node name="EnemyCardLocations" type="Node2D" parent="CardSpawner" unique_id=1352328475]
 position = Vector2(0, -242)
@@ -50,6 +51,9 @@ position = Vector2(200, 0)
 
 [node name="CardContainer" type="Node" parent="CardSpawner" unique_id=777013154]
 
+[node name="DeckLocation" type="Marker2D" parent="CardSpawner" unique_id=1421906043]
+position = Vector2(-407, -389)
+
 [node name="Data" type="Node" parent="." unique_id=284836990]
 unique_name_in_owner = true
 script = ExtResource("2_xjpjw")
@@ -68,9 +72,10 @@ stand_button = NodePath("../../StandButton")
 card_spawner = NodePath("../../CardSpawner")
 metadata/_custom_type_script = "uid://d51f1odebc04"
 
-[node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=492955906 node_paths=PackedStringArray("card_container", "timer")]
+[node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=492955906 node_paths=PackedStringArray("card_spawner", "card_container", "timer")]
 unique_name_in_owner = true
 script = ExtResource("4_05enk")
+card_spawner = NodePath("../../CardSpawner")
 card_container = NodePath("../../CardSpawner/CardContainer")
 timer = NodePath("Timer")
 metadata/_custom_type_script = "uid://ce823477jc30t"

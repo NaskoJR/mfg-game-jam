@@ -1,9 +1,11 @@
 extends State
 class_name EnemyTurnState
 
+@export var card_spawner: Node
 @export var card_container: Node
 @export var timer: Timer
 var decision_time = 1.0
+
 
 func _ready() -> void:
 	timer.timeout.connect(play)
@@ -16,11 +18,16 @@ func enter():
 			card.get_children()[0].texture = load("res://Textures/Cards/" + card.type + ".png")
 
 func play():	
+	if len(data.player_cards) >= 5 and data.player_value <= 21:
+		state_machine.change_state(%PlayerWinState)
+		return
 	
 	if data.enemy_value <= 17:
 		data.enemy_cards.append(data.pick_card(data.deck))
 		data.enemy_value = data.calculate_value(data.enemy_cards)
-		
+		card_spawner.spawn_card("enemy", data.enemy_cards[-1])
+		timer.start(decision_time)
+		return
 	
 	print("Enemy value: " + str(data.enemy_value))		
 	
@@ -30,7 +37,7 @@ func play():
 		return
 		
 	if data.enemy_value == data.player_value:
-		state_machine.change_state(%PlayerTurnState)
+		state_machine.change_state(%PlayerWinState)
 		return
 	if data.enemy_value <= 21 and data.player_value <= 21:
 		if data.enemy_value < data.player_value:
