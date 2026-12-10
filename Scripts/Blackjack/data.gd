@@ -39,16 +39,18 @@ func get_card_value(card: String):
 #gets value of total hand
 func calculate_value(cards: Array) -> int: #im so fucking sorry for the nesting
 	var total := 0
+	var aces = 0
 	for card in cards:
 		var card_value = get_card_value(card)
 		if card_value == -1: #card is an ace
-			if (21 - (total + 11)) >= 0:
-				total += 11
-			else:
-				total += 1
+			aces += 1
 		else:
 			total += card_value
-				
+	for i in range(aces):
+		if (21 - (total + 11)) >= 0:
+			total += 11
+		else:
+			total += 1			
 	return total
 		
 func reset():
