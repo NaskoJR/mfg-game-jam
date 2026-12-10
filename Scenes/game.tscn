@@ -1,8 +1,18 @@
 [gd_scene format=3 uid="uid://dqrct3eyra81k"]
 
 [ext_resource type="PackedScene" uid="uid://c48kwskbdle8m" path="res://Scenes/blackjack.tscn" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://b8n8aymd7jht8" path="res://Scripts/game_manager.gd" id="1_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://dtkv8414ogecd" path="res://Scenes/monster.tscn" id="2_wrm1d"]
 
-[node name="game" type="Node2D" unique_id=1365709050]
+[node name="game_manager" type="Node2D" unique_id=1365709050 node_paths=PackedStringArray("blackjack_monster")]
+script = ExtResource("1_qxrlw")
+blackjack_monster = NodePath("monster")
+
+[node name="monster" parent="." unique_id=412520518 node_paths=PackedStringArray("lose_state", "win_state") instance=ExtResource("2_wrm1d")]
+lose_state = NodePath("../blackjack/StateMachine/PlayerLostState")
+win_state = NodePath("../blackjack/StateMachine/PlayerWinState")
 
 [node name="blackjack" parent="." unique_id=1142110230 instance=ExtResource("1_ebmjs")]
 position = Vector2(545, 525)
+
+[editable path="blackjack"]

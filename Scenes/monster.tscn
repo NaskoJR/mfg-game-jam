@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dtkv8414ogecd"]
+
+[ext_resource type="Script" uid="uid://x3m7es4dhkst" path="res://Scripts/Blackjack/Monster/monster.gd" id="1_xhoai"]
+
+[node name="monster" type="Node2D" unique_id=412520518]
+script = ExtResource("1_xhoai")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1418994483]
+unique_name_in_owner = true
