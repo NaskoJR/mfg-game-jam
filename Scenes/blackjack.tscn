@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://brwyfdvpdvnls" path="res://Scripts/Blackjack/player_win_state.gd" id="5_uem5w"]
 [ext_resource type="Script" uid="uid://da7muen4bqlaa" path="res://Scripts/Blackjack/player_lose_state.gd" id="6_n28d3"]
 [ext_resource type="Script" uid="uid://bshwybb5xx01p" path="res://Scripts/Blackjack/card_spawner.gd" id="7_0d6g7"]
+[ext_resource type="Script" uid="uid://jyikmukurtgh" path="res://Scripts/Blackjack/scoreboard.gd" id="8_rnqjs"]
 
 [node name="blackjack" type="Node2D" unique_id=1142110230]
 
@@ -64,20 +65,23 @@ script = ExtResource("2_gfdmn")
 default_state = NodePath("PlayerTurnState")
 metadata/_custom_type_script = "uid://okusbttbeaqv"
 
-[node name="PlayerTurnState" type="Node" parent="StateMachine" unique_id=785500800 node_paths=PackedStringArray("hit_button", "stand_button", "card_spawner")]
+[node name="PlayerTurnState" type="Node" parent="StateMachine" unique_id=785500800 node_paths=PackedStringArray("hit_button", "stand_button", "card_spawner", "enemy_score", "player_score")]
 unique_name_in_owner = true
 script = ExtResource("3_xjpjw")
 hit_button = NodePath("../../HitButton")
 stand_button = NodePath("../../StandButton")
 card_spawner = NodePath("../../CardSpawner")
+enemy_score = NodePath("../../Scoreboard/EnemyScore")
+player_score = NodePath("../../Scoreboard/PlayerScore")
 metadata/_custom_type_script = "uid://d51f1odebc04"
 
-[node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=492955906 node_paths=PackedStringArray("card_spawner", "card_container", "timer")]
+[node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=492955906 node_paths=PackedStringArray("card_spawner", "card_container", "timer", "enemy_score")]
 unique_name_in_owner = true
 script = ExtResource("4_05enk")
 card_spawner = NodePath("../../CardSpawner")
 card_container = NodePath("../../CardSpawner/CardContainer")
 timer = NodePath("Timer")
+enemy_score = NodePath("../../Scoreboard/EnemyScore")
 metadata/_custom_type_script = "uid://ce823477jc30t"
 
 [node name="Timer" type="Timer" parent="StateMachine/EnemyTurnState" unique_id=1567840103]
@@ -108,3 +112,30 @@ offset_top = 64.0
 offset_right = 137.0
 offset_bottom = 122.0
 text = "Stand"
+
+[node name="Scoreboard" type="Node2D" parent="." unique_id=567432969 node_paths=PackedStringArray("win_state", "lose_state", "win_lose_label")]
+position = Vector2(326, -119)
+script = ExtResource("8_rnqjs")
+win_state = NodePath("../StateMachine/PlayerWinState")
+lose_state = NodePath("../StateMachine/PlayerLostState")
+win_lose_label = NodePath("Win_Lose")
+
+[node name="EnemyScore" type="Label" parent="Scoreboard" unique_id=766997509]
+offset_left = -20.0
+offset_top = -129.0
+offset_right = 20.0
+offset_bottom = -106.0
+text = "Enemy Score:"
+
+[node name="PlayerScore" type="Label" parent="Scoreboard" unique_id=1917024367]
+offset_left = -21.0
+offset_top = 99.0
+offset_right = 19.0
+offset_bottom = 122.0
+text = "Player Score:"
+
+[node name="Win_Lose" type="Label" parent="Scoreboard" unique_id=539831360]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Timer" type="Timer" parent="Scoreboard/Win_Lose" unique_id=1987409310]

@@ -14,7 +14,7 @@ func regress():
 	
 func advance():
 	stage += 1
-	if stage >= 1:
+	if stage >= 4:
 		death.emit("monster")
 		return
 	else:
