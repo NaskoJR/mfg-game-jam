@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dj7n8262fcbtj"]
+
+[ext_resource type="Script" uid="uid://cdnp6mqh6ipru" path="res://Scripts/Mouse Area Spawner/mouse_area_spawner.gd" id="1_h0s5q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gc4oh"]
+size = Vector2(600, 40)
+
+[node name="MouseAreaSpawner" type="Node2D" unique_id=995910381 node_paths=PackedStringArray("area")]
+script = ExtResource("1_h0s5q")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1455940865]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1129162664]
+shape = SubResource("RectangleShape2D_gc4oh")

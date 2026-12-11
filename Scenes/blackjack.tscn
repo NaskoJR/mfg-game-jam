@@ -12,13 +12,27 @@
 
 [node name="blackjack" type="Node2D" unique_id=1142110230]
 
+[node name="HitButton" type="Button" parent="." unique_id=12956344]
+offset_left = -125.0
+offset_top = 80.0
+offset_right = -2.0
+offset_bottom = 138.0
+text = "Hit"
+
+[node name="StandButton" type="Button" parent="." unique_id=1114957362]
+offset_left = 2.0
+offset_top = 80.0
+offset_right = 137.0
+offset_bottom = 138.0
+text = "Stand"
+
 [node name="CardSpawner" type="Node2D" parent="." unique_id=121811047 node_paths=PackedStringArray("card_container", "deck_location")]
 script = ExtResource("7_0d6g7")
 card_container = NodePath("CardContainer")
 deck_location = NodePath("DeckLocation")
 
 [node name="EnemyCardLocations" type="Node2D" parent="CardSpawner" unique_id=1352328475]
-position = Vector2(0, -242)
+position = Vector2(-0.10974121, -155.03607)
 
 [node name="location1" type="Marker2D" parent="CardSpawner/EnemyCardLocations" unique_id=341676375]
 position = Vector2(-200, 0)
@@ -103,20 +117,6 @@ script = ExtResource("6_n28d3")
 card_spawner = NodePath("../../CardSpawner")
 metadata/_custom_type_script = "uid://da7muen4bqlaa"
 
-[node name="HitButton" type="Button" parent="." unique_id=12956344]
-offset_left = -125.0
-offset_top = 64.0
-offset_right = -2.0
-offset_bottom = 122.0
-text = "Hit"
-
-[node name="StandButton" type="Button" parent="." unique_id=1114957362]
-offset_left = 2.0
-offset_top = 64.0
-offset_right = 137.0
-offset_bottom = 122.0
-text = "Stand"
-
 [node name="Scoreboard" type="Node2D" parent="." unique_id=567432969 node_paths=PackedStringArray("win_state", "lose_state", "win_lose_label")]
 position = Vector2(326, -119)
 script = ExtResource("8_rnqjs")
@@ -125,10 +125,10 @@ lose_state = NodePath("../StateMachine/PlayerLostState")
 win_lose_label = NodePath("Win_Lose")
 
 [node name="EnemyScore" type="Label" parent="Scoreboard" unique_id=766997509]
-offset_left = -20.0
-offset_top = -129.0
-offset_right = 20.0
-offset_bottom = -106.0
+offset_left = -19.0
+offset_top = -42.0
+offset_right = 85.0
+offset_bottom = -19.0
 text = "Enemy Score:"
 
 [node name="PlayerScore" type="Label" parent="Scoreboard" unique_id=1917024367]
@@ -137,6 +137,7 @@ offset_top = 99.0
 offset_right = 19.0
 offset_bottom = 122.0
 text = "Player Score:"
+metadata/_edit_use_anchors_ = true
 
 [node name="Win_Lose" type="Label" parent="Scoreboard" unique_id=539831360]
 offset_right = 40.0

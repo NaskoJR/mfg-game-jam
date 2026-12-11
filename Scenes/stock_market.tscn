@@ -10,6 +10,9 @@ font_size = 30
 font_size = 30
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_k4chc"]
+font_size = 30
+
 [node name="StockMarket" type="Node2D" unique_id=813146511 node_paths=PackedStringArray("stock_value_label", "stock_owned", "money", "stock_line", "buy_button", "sell_button", "timer")]
 script = ExtResource("1_8cg3d")
 stock_value_label = NodePath("StockValue")
@@ -22,38 +25,38 @@ timer = NodePath("StockUpdateTimer")
 decay_rate = 10
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=99036179]
-offset_left = 98.0
-offset_top = 13.0
-offset_right = 1073.0
-offset_bottom = 615.0
+offset_left = -477.0
+offset_top = -289.0
+offset_right = 498.0
+offset_bottom = 313.0
 color = Color(0.19076231, 0.19076234, 0.19076231, 1)
 
 [node name="background" type="ColorRect" parent="." unique_id=1380538386]
-offset_left = 117.0
-offset_top = 31.0
-offset_right = 1053.0
-offset_bottom = 595.0
+offset_left = -458.0
+offset_top = -271.0
+offset_right = 478.0
+offset_bottom = 293.0
 color = Color(0.101960786, 0.050980393, 0.45490196, 1)
 
 [node name="Buy" type="Button" parent="." unique_id=581599765]
-offset_left = 152.0
-offset_top = 55.0
-offset_right = 337.0
-offset_bottom = 217.0
+offset_left = -423.0
+offset_top = -247.0
+offset_right = -238.0
+offset_bottom = -85.0
 text = "Buy"
 
 [node name="Sell" type="Button" parent="." unique_id=939938504]
-offset_left = 151.0
-offset_top = 224.0
-offset_right = 336.0
-offset_bottom = 386.0
+offset_left = -424.0
+offset_top = -78.0
+offset_right = -239.0
+offset_bottom = 84.0
 text = "Sell"
 
 [node name="Money" type="Label" parent="." unique_id=1314938233]
-offset_left = 183.0
-offset_top = 487.0
-offset_right = 281.0
-offset_bottom = 529.0
+offset_left = -417.0
+offset_top = 185.0
+offset_right = -310.0
+offset_bottom = 227.0
 text = "Money:"
 label_settings = SubResource("LabelSettings_r8ss1")
 
@@ -62,24 +65,29 @@ offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="StockWindow" type="ColorRect" parent="." unique_id=598100281]
-offset_left = 425.0
-offset_top = 45.0
-offset_right = 1035.0
-offset_bottom = 465.0
+offset_left = -150.0
+offset_top = -257.0
+offset_right = 460.0
+offset_bottom = 163.0
 
 [node name="StockValue" type="Label" parent="." unique_id=300479062]
-offset_left = 667.0
-offset_top = 58.0
-offset_right = 798.0
-offset_bottom = 100.0
+offset_left = 92.0
+offset_top = -244.0
+offset_right = 223.0
+offset_bottom = -202.0
 text = "Stock:"
 label_settings = SubResource("LabelSettings_hbo2g")
 
 [node name="StockOwned" type="Label" parent="." unique_id=146435351]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = -418.0
+offset_top = 133.0
+offset_right = -220.0
+offset_bottom = 175.0
+text = "Stock Owned:"
+label_settings = SubResource("LabelSettings_k4chc")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1667295285]
+position = Vector2(-575, -302)
 points = PackedVector2Array(974, 245)
 width = 3.0
 default_color = Color(0, 0, 0, 1)
