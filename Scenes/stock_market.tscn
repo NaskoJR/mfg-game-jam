@@ -1,14 +1,25 @@
 [gd_scene format=3 uid="uid://0qlcflry8sr8"]
 
+[ext_resource type="Script" uid="uid://cvdki1re7elm" path="res://Scripts/Stock Market/stock_market.gd" id="1_8cg3d"]
 [ext_resource type="Script" uid="uid://23bil8m7846a" path="res://Scripts/Stock Market/stock_line.gd" id="1_r8ss1"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_hbo2g"]
-font_size = 30
 
 [sub_resource type="LabelSettings" id="LabelSettings_r8ss1"]
 font_size = 30
 
-[node name="Node2D" type="Node2D" unique_id=813146511]
+[sub_resource type="LabelSettings" id="LabelSettings_hbo2g"]
+font_size = 30
+font_color = Color(0, 0, 0, 1)
+
+[node name="StockMarket" type="Node2D" unique_id=813146511 node_paths=PackedStringArray("stock_value_label", "stock_owned", "money", "stock_line", "buy_button", "sell_button", "timer")]
+script = ExtResource("1_8cg3d")
+stock_value_label = NodePath("StockValue")
+stock_owned = NodePath("StockOwned")
+money = NodePath("Money")
+stock_line = NodePath("Line2D")
+buy_button = NodePath("Buy")
+sell_button = NodePath("Sell")
+timer = NodePath("StockUpdateTimer")
+decay_rate = 10
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=99036179]
 offset_left = 98.0
@@ -38,14 +49,6 @@ offset_right = 336.0
 offset_bottom = 386.0
 text = "Sell"
 
-[node name="StockValue" type="Label" parent="." unique_id=300479062]
-offset_left = 183.0
-offset_top = 426.0
-offset_right = 314.0
-offset_bottom = 468.0
-text = "Stock:"
-label_settings = SubResource("LabelSettings_hbo2g")
-
 [node name="Money" type="Label" parent="." unique_id=1314938233]
 offset_left = 183.0
 offset_top = 487.0
@@ -54,11 +57,27 @@ offset_bottom = 529.0
 text = "Money:"
 label_settings = SubResource("LabelSettings_r8ss1")
 
+[node name="Label" type="Label" parent="." unique_id=143438910]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="StockWindow" type="ColorRect" parent="." unique_id=598100281]
 offset_left = 425.0
 offset_top = 45.0
 offset_right = 1035.0
 offset_bottom = 465.0
+
+[node name="StockValue" type="Label" parent="." unique_id=300479062]
+offset_left = 667.0
+offset_top = 58.0
+offset_right = 798.0
+offset_bottom = 100.0
+text = "Stock:"
+label_settings = SubResource("LabelSettings_hbo2g")
+
+[node name="StockOwned" type="Label" parent="." unique_id=146435351]
+offset_right = 40.0
+offset_bottom = 23.0
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1667295285]
 points = PackedVector2Array(974, 245)
@@ -68,3 +87,5 @@ script = ExtResource("1_r8ss1")
 
 [node name="Timer" type="Timer" parent="Line2D" unique_id=1936510383]
 unique_name_in_owner = true
+
+[node name="StockUpdateTimer" type="Timer" parent="." unique_id=1497911489]

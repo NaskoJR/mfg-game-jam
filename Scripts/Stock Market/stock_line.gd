@@ -11,22 +11,24 @@ var pos_y_difference := 0
 var pos_x_difference := 61
 
 
-func _ready() -> void:
-	timer.start(1)
-	timer.timeout.connect(update_stock)
+#func _ready() -> void:
+#	timer.start(1)
+#	timer.timeout.connect(update_stock_line)
 
-func update_stock():
+func update_stock_line(stock_price: float):
 	
-	var rand_num = randi() % 100
+	#var rand_num = randi() % 100
+	#
+	#if rand_num >= 50:
+	#	pos_y_difference = 20
+	#else:
+	#	pos_y_difference = -20
+	#
+	#
+	#timer.start(1)
 	
-	if rand_num >= 50:
-		pos_y_difference = 20
-	else:
-		pos_y_difference = -20
 	
-	
-	timer.start(1)
-	add_point(Vector2(start_x_pos, start_y_pos + pos_y_difference))
+	add_point(Vector2(start_x_pos, (-2*stock_price + 345)))
 	start_y_pos += pos_y_difference
 	
 	var temp_points = self.points.duplicate()

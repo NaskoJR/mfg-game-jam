@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c48kwskbdle8m" path="res://Scenes/blackjack.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://b8n8aymd7jht8" path="res://Scripts/game_manager.gd" id="1_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://dtkv8414ogecd" path="res://Scenes/monster.tscn" id="2_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://0qlcflry8sr8" path="res://Scenes/stock_market.tscn" id="4_3dryh"]
 
 [node name="game_manager" type="Node2D" unique_id=1365709050 node_paths=PackedStringArray("blackjack_monster")]
 script = ExtResource("1_qxrlw")
@@ -14,5 +15,9 @@ win_state = NodePath("../blackjack/StateMachine/PlayerWinState")
 
 [node name="blackjack" parent="." unique_id=1142110230 instance=ExtResource("1_ebmjs")]
 position = Vector2(545, 525)
+
+[node name="StockMarket" parent="." unique_id=813146511 instance=ExtResource("4_3dryh")]
+position = Vector2(293, 12)
+scale = Vector2(0.5, 0.5)
 
 [editable path="blackjack"]
