@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://duvt8gw7m7rji"]
+
+[ext_resource type="Script" uid="uid://ds4j6jcg8x06l" path="res://Scripts/UI/death_screen.gd" id="1_ls05l"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ghed7"]
+font_size = 50
+
+[node name="Death Screen" type="Control" unique_id=395782279 node_paths=PackedStringArray("try_again", "exit_game")]
+layout_mode = 3
+anchor_left = -0.5
+anchor_top = -0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ls05l")
+try_again = NodePath("TryAgainButtion")
+exit_game = NodePath("ExitGameButton")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1708390300]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54509807)
+
+[node name="ExitGameButton" type="Button" parent="." unique_id=443170057]
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 87.0
+offset_top = 60.0
+offset_right = 307.0
+offset_bottom = 164.0
+text = "Exit game"
+
+[node name="TryAgainButtion" type="Button" parent="." unique_id=2102252340]
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -282.0
+offset_top = 61.0
+offset_right = -62.0
+offset_bottom = 165.0
+text = "Try again"
+
+[node name="Label" type="Label" parent="." unique_id=1885118093]
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -282.0
+offset_right = 110.0
+offset_bottom = -213.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You died"
+label_settings = SubResource("LabelSettings_ghed7")

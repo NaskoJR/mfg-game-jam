@@ -26,3 +26,6 @@ func switch_screen():
 		
 func switch_room(new_room: String):
 	currrent_room = new_room
+
+func disable():
+	visible = false

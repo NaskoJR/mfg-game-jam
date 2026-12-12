@@ -5,12 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://dtkv8414ogecd" path="res://Scenes/monster.tscn" id="2_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://0qlcflry8sr8" path="res://Scenes/stock_market.tscn" id="4_3dryh"]
 [ext_resource type="PackedScene" uid="uid://dj7n8262fcbtj" path="res://Scenes/mouse_area_spawner.tscn" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://duvt8gw7m7rji" path="res://Scenes/death_screen.tscn" id="6_i6g32"]
 
-[node name="game_manager" type="Node2D" unique_id=1365709050 node_paths=PackedStringArray("blackjack_monster", "stock_market", "sm_spawner")]
+[node name="game_manager" type="Node2D" unique_id=1365709050 node_paths=PackedStringArray("blackjack_monster", "stock_market", "sm_spawner", "cam", "death_ui")]
 script = ExtResource("1_qxrlw")
 blackjack_monster = NodePath("monster")
 stock_market = NodePath("StockMarket")
 sm_spawner = NodePath("MouseAreaSpawner")
+cam = NodePath("Camera2D")
+death_ui = NodePath("DeathScreen")
 
 [node name="monster" parent="." unique_id=412520518 node_paths=PackedStringArray("lose_state", "win_state") instance=ExtResource("2_wrm1d")]
 lose_state = NodePath("../blackjack/StateMachine/PlayerLostState")
@@ -35,5 +38,13 @@ position = Vector2(576, 324)
 
 [node name="MouseAreaSpawner" parent="." unique_id=995910381 instance=ExtResource("5_wowpa")]
 position = Vector2(577, 14)
+
+[node name="DeathScreen" parent="." unique_id=395782279 instance=ExtResource("6_i6g32")]
+z_index = 4
+offset_left = 663.0
+offset_top = 420.0
+offset_right = 663.0
+offset_bottom = 420.0
+metadata/_edit_use_anchors_ = true
 
 [editable path="blackjack"]

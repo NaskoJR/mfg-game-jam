@@ -28,7 +28,7 @@ func update_stock_line(stock_price: float):
 	#timer.start(1)
 	
 	
-	add_point(Vector2(start_x_pos, (-2*stock_price + 345)))
+	add_point(Vector2(start_x_pos, (-4*stock_price + 345)))
 	start_y_pos += pos_y_difference
 	
 	var temp_points = self.points.duplicate()
