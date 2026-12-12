@@ -7,9 +7,11 @@ class_name PlayerTurnState
 
 @export var enemy_score: Label
 @export var player_score: Label
+@export var timeout_timer: Timer
 
 func _ready() -> void:
 	await %StateMachine.ready
+	timeout_timer.timeout.connect(go_to_lose)
 	enter()
 
 #Start of the game. just sets up
@@ -37,6 +39,8 @@ func enter():
 	
 	print("player value: " + str(data.player_value))
 	
+	timeout_timer.start(3)
+	
 	
 
 func handle_hit():
@@ -55,6 +59,8 @@ func handle_hit():
 	print("player value: " + str(data.player_value))
 	
 	
+func go_to_lose():
+	state_machine.change_state(%PlayerLostState)
 	
 func handle_stand():
 	state_machine.change_state(%EnemyTurnState)
@@ -62,3 +68,4 @@ func handle_stand():
 func exit():
 	hit_button.button_down.disconnect(handle_hit)
 	stand_button.button_down.disconnect(handle_stand)
+	timeout_timer.stop()

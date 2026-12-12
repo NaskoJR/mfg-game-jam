@@ -83,7 +83,7 @@ script = ExtResource("2_gfdmn")
 default_state = NodePath("PlayerTurnState")
 metadata/_custom_type_script = "uid://okusbttbeaqv"
 
-[node name="PlayerTurnState" type="Node" parent="StateMachine" unique_id=785500800 node_paths=PackedStringArray("hit_button", "stand_button", "card_spawner", "enemy_score", "player_score")]
+[node name="PlayerTurnState" type="Node" parent="StateMachine" unique_id=785500800 node_paths=PackedStringArray("hit_button", "stand_button", "card_spawner", "enemy_score", "player_score", "timeout_timer")]
 unique_name_in_owner = true
 script = ExtResource("3_xjpjw")
 hit_button = NodePath("../../HitButton")
@@ -91,7 +91,11 @@ stand_button = NodePath("../../StandButton")
 card_spawner = NodePath("../../CardSpawner")
 enemy_score = NodePath("../../Scoreboard/EnemyScore")
 player_score = NodePath("../../Scoreboard/PlayerScore")
+timeout_timer = NodePath("TimeoutTimer")
 metadata/_custom_type_script = "uid://d51f1odebc04"
+
+[node name="TimeoutTimer" type="Timer" parent="StateMachine/PlayerTurnState" unique_id=127833141]
+one_shot = true
 
 [node name="EnemyTurnState" type="Node" parent="StateMachine" unique_id=492955906 node_paths=PackedStringArray("card_spawner", "card_container", "timer", "enemy_score")]
 unique_name_in_owner = true
