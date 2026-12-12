@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://je8vatfvpwum" path="res://Scripts/Cups/cup_game_logic.gd" id="1_3qpeh"]
 [ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="2_gnj7r"]
+[ext_resource type="Script" uid="uid://bwxvp0th4atsb" path="res://Scripts/Cups/guess_noisemaker.gd" id="3_3rakb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3qpeh"]
 size = Vector2(20, 35)
 
 [node name="cup_root" type="Node2D" unique_id=380623239]
 script = ExtResource("1_3qpeh")
+swap_number = 5
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1352735129]
 
@@ -22,6 +24,9 @@ shape = SubResource("RectangleShape2D_3qpeh")
 position = Vector2(0, 2.9999962)
 scale = Vector2(0.2109375, 0.3046875)
 texture = ExtResource("2_gnj7r")
+
+[node name="Area2D" type="Area2D" parent="cup0" unique_id=671638697]
+script = ExtResource("3_3rakb")
 
 [node name="cup1" type="Area2D" parent="." unique_id=835119228]
 
