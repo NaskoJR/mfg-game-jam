@@ -2,8 +2,12 @@ extends Node2D
  
 enum GameState { SETUP, SHUFFLING, GUESSING, FINISHED }
  
-const CUP_COUNT := 3
- 
+# so i was going to pass the area2d reference in the signal
+# but connecting the signal directly also works
+# so there are unused _area: Area2D references in every 'cup_clicked' method
+# just don't worry about it
+# good code is code that ships
+
 ## How many swaps the shuffle performs.
 @export var swap_number: int = 6
 ## Speed (pixels/second) of the first swap.
@@ -17,17 +21,19 @@ var game_state := GameState.SETUP
 var ball_cup: int
  
 @onready var cups: Array[Node2D] = [$cup0, $cup1, $cup2]
- 
+
+var home_positions: Array[Vector2] = [] # for moving each cup back after the game has been done
  
 func _ready() -> void:
+	for cup in cups:
+		home_positions.append(cup.position)
 	start_game()
- 
- 
+
 func start_game() -> void:
-	ball_cup = randi_range(0, CUP_COUNT - 1)
+	ball_cup = randi_range(0, 2)
  
-	# TODO: replace with a proper "put the ball under the cup" animation.
-	# For now we just tint the ball cup red.
+	# TODO: replace with a proper "put the ball under the cup" animation
+	# For now we just tint the ball cup red
 	cups[ball_cup].get_node("Sprite2D").modulate = Color.RED
  
 	game_state = GameState.SHUFFLING
@@ -35,42 +41,39 @@ func start_game() -> void:
  
 	game_state = GameState.GUESSING
 	print("Choose a cup!")
-	
-	await guess_cups()
  
  
 func shuffle_cups() -> void:
 	for i in swap_number:
-		# Pick two different cups.
-		var a := randi_range(0, CUP_COUNT - 1)
-		var b := (a + randi_range(1, CUP_COUNT - 1)) % CUP_COUNT
+		# Pick two different cups
+		var a := randi_range(0, 2)
+		var b := (a + randi_range(1, 2)) % 3
  
-		# Each swap is faster than the last.
+		# make them faster each time
 		await swap_cups(a, b, base_speed + speed_increase * i)
  
  
-## Swaps two cups: one arcs up, the other arcs down. Finishes when both have arrived.
+## swap the cups but uses arcs to make it actually visible and trackable to the player
 func swap_cups(a: int, b: int, speed: float) -> void:
 	var cup_a := cups[a]
 	var cup_b := cups[b]
 	var pos_a := cup_a.position
 	var pos_b := cup_b.position
  
-	# Both cups travel the same distance at the same speed, so they share a duration.
+	# duration of both is the same cause they move the same
 	var duration := pos_a.distance_to(pos_b) / speed
  
-	# In Godot's 2D space, negative y is UP.
-	var tween := create_tween().set_parallel(true)
+	#negative y is UP.
+	var tween := create_tween().set_parallel(true) # parallel because we want them run at same time
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_method(_move_along_arc.bind(cup_a, pos_a, pos_b, -arc_height), 0.0, 1.0, duration)
 	tween.tween_method(_move_along_arc.bind(cup_b, pos_b, pos_a, arc_height), 0.0, 1.0, duration)
  
 	await tween.finished
  
- 
-## Moves `cup` along a curved path from `from` to `to`.
-## `t` goes from 0 to 1 and is supplied by the tween (bound arguments come after it).
-## `height` is how far the curve bulges away from the straight line (negative = up).
+## Moves cup
+## t is in [0,1] and describes the progression of the tween (t = 1 means it is done)
+## `height` is how far the max displacement is from a straight lineee (negative = up)
 func _move_along_arc(t: float, cup: Node2D, from: Vector2, to: Vector2, height: float) -> void:
 	# A quadratic bezier only reaches half-way to its control point,
 	# so double the offset to make `height` the real peak of the arc.
@@ -78,6 +81,48 @@ func _move_along_arc(t: float, cup: Node2D, from: Vector2, to: Vector2, height: 
  
 	# Quadratic bezier: lerp between two lerps
 	cup.position = from.lerp(control, t).lerp(control.lerp(to, t), t)
+
+func _cup_0_clicked(_area: Area2D) -> void:
+	# check that we can actually guess things now
+	if (game_state == GameState.GUESSING):
+		if(ball_cup == 0):
+			print("Correct!")
+		else:
+			print("Incorrect...")
+		
+		reset_game()
+
+func _cup_1_clicked(_area: Area2D) -> void:
+	# check that we can actually guess things now
+	if (game_state == GameState.GUESSING):
+		if(ball_cup == 1):
+			print("Correct!")
+		else:
+			print("Incorrect...")
+		
+		reset_game()
+
+func _cup_2_clicked(_area: Area2D) -> void:
+	# check that we can actually guess things now
+	if (game_state == GameState.GUESSING):
+		if(ball_cup == 2):
+			print("Correct!")
+		else:
+			print("Incorrect...")
+		
+		reset_game()
+
+func reset_game():
+	game_state = GameState.FINISHED
 	
-func guess_cups():
-	print()
+	# reset ball cup tint
+	cups[ball_cup].get_node("Sprite2D").modulate = Color.WHITE
+
+	
+	# move to home positions
+	for i in range(3):
+		cups[i].position = home_positions[i]
+	
+	
+	
+	
