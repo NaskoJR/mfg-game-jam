@@ -19,8 +19,11 @@ enum GameState { SETUP, SHUFFLING, GUESSING, FINISHED }
  
 var game_state := GameState.SETUP
 var ball_cup: int
+
+signal death(cause)
  
 @onready var cups: Array[Node2D] = [$cup0, $cup1, $cup2]
+@onready var cup_sprites: Array[Node2D] = [$cup0/cup0_render, $cup1/cup1_render, $cup2/cup2_render]
 
 var home_positions: Array[Vector2] = [] # for moving each cup back after the game has been done
  
@@ -32,13 +35,13 @@ func _ready() -> void:
 func start_game() -> void:
 	ball_cup = randi_range(0, 2)
  
-	# TODO: replace with a proper "put the ball under the cup" animation
-	# For now we just tint the ball cup red
-	cups[ball_cup].get_node("Sprite2D").modulate = Color.RED
+	# TODO: tween the ball into the cup sprite
+	cup_sprites[ball_cup].play("PLACE_BALL")
+	
+	await get_tree().create_timer(1.0).timeout
  
 	game_state = GameState.SHUFFLING
 	await shuffle_cups()
- 
 	game_state = GameState.GUESSING
 	print("Choose a cup!")
  
@@ -86,9 +89,10 @@ func _cup_0_clicked(_area: Area2D) -> void:
 	# check that we can actually guess things now
 	if (game_state == GameState.GUESSING):
 		if(ball_cup == 0):
-			print("Correct!")
+			cup_sprites[0].play("REVEAL_BALL")
 		else:
-			print("Incorrect...")
+			cup_sprites[0].play("REVEAL_EMPTY")
+			death.emit("wrong cup")
 		
 		reset_game()
 
@@ -96,9 +100,10 @@ func _cup_1_clicked(_area: Area2D) -> void:
 	# check that we can actually guess things now
 	if (game_state == GameState.GUESSING):
 		if(ball_cup == 1):
-			print("Correct!")
+			cup_sprites[1].play("REVEAL_BALL")
 		else:
-			print("Incorrect...")
+			cup_sprites[1].play("REVEAL_EMPTY")
+			death.emit("wrong cup")
 		
 		reset_game()
 
@@ -106,18 +111,15 @@ func _cup_2_clicked(_area: Area2D) -> void:
 	# check that we can actually guess things now
 	if (game_state == GameState.GUESSING):
 		if(ball_cup == 2):
-			print("Correct!")
+			cup_sprites[2].play("REVEAL_BALL")
 		else:
-			print("Incorrect...")
+			cup_sprites[2].play("REVEAL_EMPTY")
+			death.emit("wrong cup")
 		
 		reset_game()
 
 func reset_game():
 	game_state = GameState.FINISHED
-	
-	# reset ball cup tint
-	cups[ball_cup].get_node("Sprite2D").modulate = Color.WHITE
-
 	
 	# move to home positions
 	for i in range(3):

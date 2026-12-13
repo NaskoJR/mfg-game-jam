@@ -1,11 +1,63 @@
 [gd_scene format=3 uid="uid://h5f6nyp6ab15"]
 
 [ext_resource type="Script" uid="uid://je8vatfvpwum" path="res://Scripts/Cups/cup_game_logic.gd" id="1_3qpeh"]
-[ext_resource type="Texture2D" uid="uid://cfjcqo0s3qhn0" path="res://icon.svg" id="2_gnj7r"]
+[ext_resource type="Texture2D" uid="uid://dxiqh5tq37u80" path="res://Textures/Cups/cup_down.png" id="2_o5jpn"]
 [ext_resource type="Script" uid="uid://bwxvp0th4atsb" path="res://Scripts/Cups/guess_noisemaker.gd" id="3_3rakb"]
+[ext_resource type="Texture2D" uid="uid://cwfsqw8ait7l6" path="res://Textures/Cups/cup_up.png" id="3_qbbr7"]
+[ext_resource type="Texture2D" uid="uid://bsteppw7dvn1i" path="res://Textures/Cups/ball_cup_up.png" id="4_6en5m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_86tss"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o5jpn")
+}],
+"loop": 1,
+"name": &"IDLE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o5jpn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qbbr7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6en5m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_o5jpn")
+}],
+"loop": 0,
+"name": &"PLACE_BALL",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o5jpn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6en5m")
+}],
+"loop": 0,
+"name": &"REVEAL_BALL",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o5jpn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qbbr7")
+}],
+"loop": 0,
+"name": &"REVEAL_EMPTY",
+"speed": 3.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3qpeh"]
-size = Vector2(24, 36)
+size = Vector2(97, 110.5)
 
 [node name="cup_root" type="Node2D" unique_id=380623239]
 script = ExtResource("1_3qpeh")
@@ -16,56 +68,48 @@ swap_number = 5
 [node name="cup0" type="Area2D" parent="." unique_id=134684117]
 position = Vector2(-250, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="cup0" unique_id=563608354]
-position = Vector2(0, 2.9999962)
-scale = Vector2(0.2109375, 0.3046875)
-texture = ExtResource("2_gnj7r")
+[node name="cup0_render" type="AnimatedSprite2D" parent="cup0" unique_id=894250097]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_86tss")
+animation = &"REVEAL_BALL"
 
 [node name="cup0area" type="Area2D" parent="cup0" unique_id=671638697]
 script = ExtResource("3_3rakb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="cup0/cup0area" unique_id=794409420]
-position = Vector2(0, 3)
+position = Vector2(2, -8)
 shape = SubResource("RectangleShape2D_3qpeh")
 
 [node name="cup1" type="Area2D" parent="." unique_id=835119228]
 
-[node name="Sprite2D" type="Sprite2D" parent="cup1" unique_id=821966210]
-position = Vector2(0, 2.9999962)
-scale = Vector2(0.2109375, 0.3046875)
-texture = ExtResource("2_gnj7r")
+[node name="cup1_render" type="AnimatedSprite2D" parent="cup1" unique_id=1253751498]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_86tss")
+animation = &"REVEAL_EMPTY"
 
 [node name="cup1area" type="Area2D" parent="cup1" unique_id=1962937386]
 script = ExtResource("3_3rakb")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="cup1/cup1area" unique_id=461323542]
-position = Vector2(0, 3)
+position = Vector2(2, -9)
 shape = SubResource("RectangleShape2D_3qpeh")
 
 [node name="cup2" type="Area2D" parent="." unique_id=1103307778]
 position = Vector2(250, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="cup2" unique_id=1417528568]
-position = Vector2(0, 2.9999962)
-scale = Vector2(0.2109375, 0.3046875)
-texture = ExtResource("2_gnj7r")
+[node name="cup2_render" type="AnimatedSprite2D" parent="cup2" unique_id=1153558584]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_86tss")
+animation = &"IDLE"
 
 [node name="cup2area" type="Area2D" parent="cup2" unique_id=242030671]
 script = ExtResource("3_3rakb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="cup2/cup2area" unique_id=1452440735]
-position = Vector2(0, 3)
+position = Vector2(2, -9)
 shape = SubResource("RectangleShape2D_3qpeh")
 
-[node name="cup locations" type="Node2D" parent="." unique_id=1217674924]
-
-[node name="location1" type="Marker2D" parent="cup locations" unique_id=1401864340]
-position = Vector2(-250, 0)
-
-[node name="location2" type="Marker2D" parent="cup locations" unique_id=429000910]
-
-[node name="location3" type="Marker2D" parent="cup locations" unique_id=970770086]
-position = Vector2(250, 0)
+[node name="ball_sprite" type="Sprite2D" parent="." unique_id=1742794725]
 
 [connection signal="cup_click_signal" from="cup0/cup0area" to="." method="_cup_0_clicked"]
 [connection signal="cup_click_signal" from="cup1/cup1area" to="." method="_cup_1_clicked"]
