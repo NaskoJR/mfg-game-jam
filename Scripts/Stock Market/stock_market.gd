@@ -33,7 +33,7 @@ func update_stock():
 		death.emit("stock")
 	var random_chance = randi() % 100 
 	player_money -= decay_rate / 10
-	money.text = "Money: " + str(player_money)
+	money.text = str(player_money)
 	
 	
 	if random_chance > 40:
@@ -49,7 +49,7 @@ func update_stock():
 		stock_value = 30
 		
 	stock_line.update_stock_line(stock_value)
-	stock_value_label.text = "Stock value: " + str(stock_value)
+	stock_value_label.text = str(stock_value)
 	
 func buy():
 	if (player_money - stock_value) >= 0 and player_stock < 5:
@@ -58,8 +58,8 @@ func buy():
 		
 	else:
 		print("You can't buy any stock right now!")
-	stock_owned.text = "Stock Owned: " + str(player_stock)
-	money.text = "Money: " + str(player_money)
+	stock_owned.text = str(player_stock)
+	money.text = str(player_money)
 	
 	
 func sell():
@@ -69,5 +69,5 @@ func sell():
 	else:
 		print("You have no stock to sell!")
 		
-	stock_owned.text = "Stock Owned: " + str(player_stock)
-	money.text = "Money: " + str(player_money)
+	stock_owned.text = str(player_stock)
+	money.text = str(player_money)

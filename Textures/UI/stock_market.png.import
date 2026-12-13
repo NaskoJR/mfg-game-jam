@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tr42bjgvtshm"
-path="res://.godot/imported/transition_panel.png-86294c0c75055def871d80d60e5c1a11.ctex"
+uid="uid://b1fug6esvdic7"
+path="res://.godot/imported/stock_market.png-65e3d3875d92ff43bd79fe4f4037dbc4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/UI/transition_panel.png"
-dest_files=["res://.godot/imported/transition_panel.png-86294c0c75055def871d80d60e5c1a11.ctex"]
+source_file="res://Textures/UI/stock_market.png"
+dest_files=["res://.godot/imported/stock_market.png-65e3d3875d92ff43bd79fe4f4037dbc4.ctex"]
 
 [params]
 

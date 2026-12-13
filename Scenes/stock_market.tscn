@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cvdki1re7elm" path="res://Scripts/Stock Market/stock_market.gd" id="1_8cg3d"]
 [ext_resource type="Script" uid="uid://23bil8m7846a" path="res://Scripts/Stock Market/stock_line.gd" id="1_r8ss1"]
+[ext_resource type="Texture2D" uid="uid://b1fug6esvdic7" path="res://Textures/UI/stock_market.png" id="3_osajk"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_r8ss1"]
 font_size = 30
@@ -24,40 +25,27 @@ sell_button = NodePath("Sell")
 timer = NodePath("StockUpdateTimer")
 decay_rate = 10
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=99036179]
-offset_left = -477.0
-offset_top = -289.0
-offset_right = 498.0
-offset_bottom = 313.0
-color = Color(0.19076231, 0.19076234, 0.19076231, 1)
-
-[node name="background" type="ColorRect" parent="." unique_id=1380538386]
-offset_left = -458.0
-offset_top = -271.0
-offset_right = 478.0
-offset_bottom = 293.0
-color = Color(0.101960786, 0.050980393, 0.45490196, 1)
-
 [node name="Buy" type="Button" parent="." unique_id=581599765]
-offset_left = -423.0
-offset_top = -247.0
-offset_right = -238.0
-offset_bottom = -85.0
+modulate = Color(1, 1, 1, 0)
+offset_left = -471.0
+offset_top = -283.0
+offset_right = -35.0
 text = "Buy"
 
 [node name="Sell" type="Button" parent="." unique_id=939938504]
-offset_left = -424.0
-offset_top = -78.0
-offset_right = -239.0
-offset_bottom = 84.0
+modulate = Color(1, 1, 1, 0)
+offset_left = -466.0
+offset_top = 17.0
+offset_right = -28.0
+offset_bottom = 306.0
 text = "Sell"
 
 [node name="Money" type="Label" parent="." unique_id=1314938233]
-offset_left = -417.0
-offset_top = 185.0
-offset_right = -310.0
-offset_bottom = 227.0
-text = "Money:"
+modulate = Color(0, 0, 0, 1)
+offset_left = 135.0
+offset_top = -232.0
+offset_right = 242.0
+offset_bottom = -190.0
 label_settings = SubResource("LabelSettings_r8ss1")
 
 [node name="Label" type="Label" parent="." unique_id=143438910]
@@ -65,28 +53,28 @@ offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="StockWindow" type="ColorRect" parent="." unique_id=598100281]
-offset_left = -150.0
-offset_top = -257.0
-offset_right = 460.0
-offset_bottom = 163.0
+offset_left = 18.0
+offset_top = -149.0
+offset_right = 467.0
+offset_bottom = 280.0
 
 [node name="StockValue" type="Label" parent="." unique_id=300479062]
-offset_left = 92.0
-offset_top = -244.0
-offset_right = 223.0
-offset_bottom = -202.0
-text = "Stock:"
+offset_left = 137.0
+offset_top = -198.0
+offset_right = 268.0
+offset_bottom = -156.0
 label_settings = SubResource("LabelSettings_hbo2g")
 
 [node name="StockOwned" type="Label" parent="." unique_id=146435351]
-offset_left = -418.0
-offset_top = 133.0
-offset_right = -220.0
-offset_bottom = 175.0
-text = "Stock Owned:"
+modulate = Color(0, 0, 0, 1)
+offset_left = 143.0
+offset_top = -268.0
+offset_right = 341.0
+offset_bottom = -226.0
 label_settings = SubResource("LabelSettings_k4chc")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1667295285]
+z_index = 1
 position = Vector2(-575, -302)
 points = PackedVector2Array(974, 245)
 width = 3.0
@@ -98,5 +86,8 @@ unique_name_in_owner = true
 
 [node name="StockUpdateTimer" type="Timer" parent="." unique_id=1497911489]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2069499837]
-position = Vector2(632, 147)
+[node name="ok so the actual thing" type="Sprite2D" parent="." unique_id=138501103]
+texture_filter = 1
+position = Vector2(9.999985, 11.000008)
+scale = Vector2(5.392265, 4.7716537)
+texture = ExtResource("3_osajk")
