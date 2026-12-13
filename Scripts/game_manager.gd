@@ -1,5 +1,7 @@
 extends Node2D
 
+signal you_can_start_cup
+
 @export var blackjack_monster: Node2D
 @export var stock_market: Node2D
 @export var sm_spawner: Node2D
@@ -8,15 +10,34 @@ extends Node2D
 @export var to_cup: Node2D
 @export var to_blackjack: Node2D
 
+@export var cup_timer: Timer
+@export var cup_mercy_timer: Timer
+@export var cup_game: Node2D
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	sm_spawner.spawn_object = stock_market
 	
 	blackjack_monster.death.connect(handle_death)
 	stock_market.death.connect(handle_death)
+	cup_game.death.connect(handle_death)
 	
 	to_cup.switch_room_signal.connect(switch_room)
 	to_blackjack.switch_room_signal.connect(switch_room)
+	
+	cup_timer.start(10 + (randi() % 4))
+	cup_timer.timeout.connect(start_cup_game)
+	cup_mercy_timer.timeout.connect(on_cup_timeout)
+	
+func start_cup_game():
+	#ring bell
+	cup_mercy_timer.start(5)
+	
+func on_cup_timeout():
+	if sm_spawner.currrent_room == "cup_room":
+		cup_game.start_game()
+	else:
+		handle_death("cup_game")
 
 
 func handle_death(cause: String):
@@ -26,6 +47,8 @@ func handle_death(cause: String):
 		"stock":
 			print("yep shouldve died by stock monster")
 			#play animation player jumpscare
+		"cup_game":
+			print("Cup game loss")
 	death_ui.spawn_death_screen(cam.global_position)
 	
 	sm_spawner.disable()

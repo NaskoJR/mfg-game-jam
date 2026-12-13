@@ -19,7 +19,7 @@ font_size = 50
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ldgsr"]
 size = Vector2(596.0993, 119.5)
 
-[node name="game_manager" type="Node2D" unique_id=1365709050 node_paths=PackedStringArray("blackjack_monster", "stock_market", "sm_spawner", "cam", "death_ui", "to_cup", "to_blackjack")]
+[node name="game_manager" type="Node2D" unique_id=1365709050 node_paths=PackedStringArray("blackjack_monster", "stock_market", "sm_spawner", "cam", "death_ui", "to_cup", "to_blackjack", "cup_timer", "cup_mercy_timer", "cup_game")]
 script = ExtResource("1_qxrlw")
 blackjack_monster = NodePath("monster")
 stock_market = NodePath("StockMarket")
@@ -28,6 +28,15 @@ cam = NodePath("Camera2D")
 death_ui = NodePath("Death Screen")
 to_cup = NodePath("To Cup Room")
 to_blackjack = NodePath("To Blackjack")
+cup_timer = NodePath("Cup Timer")
+cup_mercy_timer = NodePath("Cup Mercy Timer")
+cup_game = NodePath("cup_root")
+
+[node name="Cup Timer" type="Timer" parent="." unique_id=2067594874]
+one_shot = true
+
+[node name="Cup Mercy Timer" type="Timer" parent="." unique_id=1975939604]
+one_shot = true
 
 [node name="monster" parent="." unique_id=412520518 node_paths=PackedStringArray("lose_state", "win_state") instance=ExtResource("2_wrm1d")]
 lose_state = NodePath("../blackjack/StateMachine/PlayerLostState")
