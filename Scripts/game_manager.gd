@@ -5,6 +5,8 @@ extends Node2D
 @export var sm_spawner: Node2D
 @export var cam: Camera2D
 @export var death_ui: Control
+@export var to_cup: Node2D
+@export var to_blackjack: Node2D
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
@@ -12,6 +14,9 @@ func _ready() -> void:
 	
 	blackjack_monster.death.connect(handle_death)
 	stock_market.death.connect(handle_death)
+	
+	to_cup.switch_room_signal.connect(switch_room)
+	to_blackjack.switch_room_signal.connect(switch_room)
 
 
 func handle_death(cause: String):
@@ -24,4 +29,22 @@ func handle_death(cause: String):
 	death_ui.spawn_death_screen(cam.global_position)
 	
 	sm_spawner.disable()
-	Engine.time_scale = 0
+	get_tree().paused = true
+
+func switch_room(new_room: String):
+	sm_spawner.switch_room(new_room)
+	match new_room:
+		"cup_room":
+			to_blackjack.area.input_pickable = false
+			cam.create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC).tween_property(cam, "global_position", Vector2(-576.0, cam.global_position.y), 0.3).finished.connect(turn_blackjack_area_on)
+			
+			
+		"blackjack":
+			to_cup.area.input_pickable = false
+			cam.create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC).tween_property(cam, "global_position", Vector2(576.0, cam.global_position.y), 0.3).finished.connect(turn_cup_area_on)
+			
+func turn_cup_area_on():
+	to_cup.area.input_pickable = true
+
+func turn_blackjack_area_on():
+	to_blackjack.area.input_pickable = true

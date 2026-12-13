@@ -11,9 +11,7 @@ func _ready() -> void:
 	win_lose_label.get_children()[0].timeout.connect(reset_text)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
 
 func display_win():
 	win_lose_label.text = "You Won!"

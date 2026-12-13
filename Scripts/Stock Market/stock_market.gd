@@ -3,7 +3,7 @@ extends Node2D
 signal death
 
 var player_stock = 0
-var player_money = 400
+var player_money = 500
 
 var stock_value = 100.0
 var stock_change = 0.0
@@ -37,16 +37,16 @@ func update_stock():
 	
 	
 	if random_chance > 40:
-		stock_change = randi() % 6
+		stock_change = randi() % 7
 	else:
-		stock_change = -(randi() % 6)
+		stock_change = -(randi() % 5)
 		
 	stock_value += stock_change
 	
-	if stock_value > 40:
+	if stock_value > 50:
 		stock_value = 10
 	elif stock_value < 5:
-		stock_value = 20
+		stock_value = 30
 		
 	stock_line.update_stock_line(stock_value)
 	stock_value_label.text = "Stock value: " + str(stock_value)

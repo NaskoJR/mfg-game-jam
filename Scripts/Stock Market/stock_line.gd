@@ -1,6 +1,6 @@
 extends Line2D
 
-signal update
+
 
 
 @onready var timer := %Timer

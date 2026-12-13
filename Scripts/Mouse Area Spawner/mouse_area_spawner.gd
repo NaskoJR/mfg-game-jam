@@ -17,10 +17,10 @@ func switch_screen():
 	else:
 		return
 	if not is_onscreen:
-		spawn_object.create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC).tween_property(spawn_object, "global_position", Vector2(576, 424), 0.5)
+		spawn_object.create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC).tween_property(spawn_object, "global_position", Vector2(576, 370), 0.3)
 		is_onscreen = true
 	else:
-		spawn_object.create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC).tween_property(spawn_object, "global_position", Vector2(576, -270), 0.5)
+		spawn_object.create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC).tween_property(spawn_object, "global_position", Vector2(576, -300), 0.3)
 		is_onscreen = false
 		
 		

@@ -68,7 +68,7 @@ position = Vector2(200, 0)
 [node name="CardContainer" type="Node" parent="CardSpawner" unique_id=777013154]
 
 [node name="DeckLocation" type="Marker2D" parent="CardSpawner" unique_id=1421906043]
-position = Vector2(-407, -389)
+position = Vector2(-513, -175)
 
 [node name="Sprite2D" type="Sprite2D" parent="CardSpawner/DeckLocation" unique_id=54726325]
 texture = ExtResource("2_ghed7")
