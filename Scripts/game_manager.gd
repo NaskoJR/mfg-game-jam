@@ -30,6 +30,7 @@ func _ready() -> void:
 	cup_timer.timeout.connect(start_cup_game)
 	cup_mercy_timer.timeout.connect(on_cup_timeout)
 	
+	
 
 func start_cup_game():
 	$"ServiceBell(3a5ab72Msb)".play()

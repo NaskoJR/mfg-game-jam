@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://d2kuwo1tjjt07" path="res://Textures/UI/blackjack menu.png" id="11_o5yvi"]
 [ext_resource type="Texture2D" uid="uid://lrhjxbuo58ep" path="res://Textures/UI/cup_tv.png" id="12_rku1e"]
 [ext_resource type="AudioStream" uid="uid://8b06y4mdnm4f" path="res://SFX/Service bell (3A5AB72-MSB).mp3" id="13_rfjv2"]
+[ext_resource type="AudioStream" uid="uid://c8raeaedk16ab" path="res://SFX/the worst ever_final.mp3" id="14_1phco"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_i6g32"]
 font_size = 50
@@ -237,5 +238,10 @@ texture = ExtResource("12_rku1e")
 [node name="ServiceBell(3a5ab72Msb)" type="AudioStreamPlayer" parent="." unique_id=680506481]
 stream = ExtResource("13_rfjv2")
 volume_db = -7.04
+
+[node name="TheWorstEverFinal" type="AudioStreamPlayer" parent="." unique_id=1679006582]
+stream = ExtResource("14_1phco")
+volume_db = -6.003
+autoplay = true
 
 [editable path="blackjack"]
