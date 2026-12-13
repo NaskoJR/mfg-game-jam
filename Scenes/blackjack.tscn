@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c48kwskbdle8m"]
 
 [ext_resource type="Script" uid="uid://okusbttbeaqv" path="res://Scripts/Blackjack/state_machine.gd" id="2_gfdmn"]
-[ext_resource type="Texture2D" uid="uid://cssmscewlw2no" path="res://Textures/Cards/hole.png" id="2_ghed7"]
+[ext_resource type="Texture2D" uid="uid://ccllkqkn14j5m" path="res://Textures/Cards/hole.png" id="2_ghed7"]
 [ext_resource type="Script" uid="uid://cx8q2nt46n5db" path="res://Scripts/Blackjack/data.gd" id="2_xjpjw"]
 [ext_resource type="Script" uid="uid://d51f1odebc04" path="res://Scripts/Blackjack/player_turn_state.gd" id="3_xjpjw"]
 [ext_resource type="Script" uid="uid://ce823477jc30t" path="res://Scripts/Blackjack/enemy_turn_state.gd" id="4_05enk"]

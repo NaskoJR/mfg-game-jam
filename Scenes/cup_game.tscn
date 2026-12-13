@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://h5f6nyp6ab15"]
 
 [ext_resource type="Script" uid="uid://je8vatfvpwum" path="res://Scripts/Cups/cup_game_logic.gd" id="1_3qpeh"]
-[ext_resource type="Texture2D" uid="uid://dxiqh5tq37u80" path="res://Textures/Cups/cup_down.png" id="2_o5jpn"]
+[ext_resource type="Texture2D" uid="uid://dksbkqpmoe4d1" path="res://Textures/Cups/cup_down.png" id="2_o5jpn"]
 [ext_resource type="Script" uid="uid://bwxvp0th4atsb" path="res://Scripts/Cups/guess_noisemaker.gd" id="3_3rakb"]
-[ext_resource type="Texture2D" uid="uid://cwfsqw8ait7l6" path="res://Textures/Cups/cup_up.png" id="3_qbbr7"]
-[ext_resource type="Texture2D" uid="uid://bsteppw7dvn1i" path="res://Textures/Cups/ball_cup_up.png" id="4_6en5m"]
+[ext_resource type="Texture2D" uid="uid://b274flwgdhmfh" path="res://Textures/Cups/cup_up.png" id="3_qbbr7"]
+[ext_resource type="Texture2D" uid="uid://k2jlkooon5ut" path="res://Textures/Cups/ball_cup_up.png" id="4_6en5m"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_86tss"]
 animations = [{
@@ -66,7 +66,7 @@ swap_number = 5
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1352735129]
 
 [node name="cup0" type="Area2D" parent="." unique_id=134684117]
-position = Vector2(-250, 0)
+position = Vector2(-197, 0)
 
 [node name="cup0_render" type="AnimatedSprite2D" parent="cup0" unique_id=894250097]
 scale = Vector2(0.5, 0.5)
@@ -95,7 +95,7 @@ position = Vector2(2, -9)
 shape = SubResource("RectangleShape2D_3qpeh")
 
 [node name="cup2" type="Area2D" parent="." unique_id=1103307778]
-position = Vector2(250, 0)
+position = Vector2(197, 0)
 
 [node name="cup2_render" type="AnimatedSprite2D" parent="cup2" unique_id=1153558584]
 scale = Vector2(0.5, 0.5)

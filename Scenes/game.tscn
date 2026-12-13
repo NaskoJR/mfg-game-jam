@@ -10,12 +10,14 @@
 [ext_resource type="Texture2D" uid="uid://tr42bjgvtshm" path="res://Textures/UI/transition_panel.png" id="8_h4fw4"]
 [ext_resource type="Script" uid="uid://c71wc60wjri8p" path="res://Scripts/UI/to_cup_room.gd" id="8_ldgsr"]
 [ext_resource type="Script" uid="uid://dneqpwyk70sip" path="res://Scripts/UI/to_blackjack.gd" id="10_ldgsr"]
+[ext_resource type="Texture2D" uid="uid://d2kuwo1tjjt07" path="res://Textures/UI/blackjack menu.png" id="11_o5yvi"]
+[ext_resource type="Texture2D" uid="uid://lrhjxbuo58ep" path="res://Textures/UI/cup_tv.png" id="12_rku1e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_i6g32"]
 font_size = 50
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ldgsr"]
-size = Vector2(600, 40)
+size = Vector2(596.0993, 119.5)
 
 [node name="game_manager" type="Node2D" unique_id=1365709050 node_paths=PackedStringArray("blackjack_monster", "stock_market", "sm_spawner", "cam", "death_ui", "to_cup", "to_blackjack")]
 script = ExtResource("1_qxrlw")
@@ -36,19 +38,68 @@ position = Vector2(577.58984, 513.93536)
 scale = Vector2(0.7, 0.7)
 
 [node name="HitButton" parent="blackjack" index="0" unique_id=12956344]
-offset_left = -125.12835
-offset_top = 131.5209
-offset_right = -2.1283493
-offset_bottom = 189.5209
+modulate = Color(1, 1, 1, 0)
+offset_left = 552.01447
+offset_top = -169.90765
+offset_right = 763.44293
+offset_bottom = -28.479126
+metadata/_edit_use_anchors_ = true
 
 [node name="StandButton" parent="blackjack" index="1" unique_id=1114957362]
-offset_left = 1.8716521
-offset_top = 131.5209
-offset_right = 136.87166
-offset_bottom = 189.5209
+modulate = Color(1, 1, 1, 0)
+offset_left = 549.1573
+offset_top = -5.6219482
+offset_right = 754.87164
+offset_bottom = 111.520874
+metadata/_edit_use_anchors_ = true
+
+[node name="location1" parent="blackjack/CardSpawner/EnemyCardLocations" parent_id_path=PackedInt32Array(1142110230, 1352328475) index="0" unique_id=341676375]
+position = Vector2(-282.16144, 5.1283917)
+
+[node name="location2" parent="blackjack/CardSpawner/EnemyCardLocations" parent_id_path=PackedInt32Array(1142110230, 1352328475) index="1" unique_id=2039935784]
+position = Vector2(-193.59003, 5.1283913)
+
+[node name="location3" parent="blackjack/CardSpawner/EnemyCardLocations" parent_id_path=PackedInt32Array(1142110230, 1352328475) index="2" unique_id=1591805999]
+position = Vector2(-105.01843, 5.1283913)
+
+[node name="location4" parent="blackjack/CardSpawner/EnemyCardLocations" parent_id_path=PackedInt32Array(1142110230, 1352328475) index="3" unique_id=2142848053]
+position = Vector2(-10.732903, 5.1283913)
+
+[node name="location5" parent="blackjack/CardSpawner/EnemyCardLocations" parent_id_path=PackedInt32Array(1142110230, 1352328475) index="4" unique_id=1148918824]
+position = Vector2(72.12421, 5.1283913)
+
+[node name="location1" parent="blackjack/CardSpawner/PlayerCardLocations" parent_id_path=PackedInt32Array(1142110230, 713754286) index="0" unique_id=1001204981]
+position = Vector2(-280.84265, 74.94946)
+
+[node name="location2" parent="blackjack/CardSpawner/PlayerCardLocations" parent_id_path=PackedInt32Array(1142110230, 713754286) index="1" unique_id=1095860422]
+position = Vector2(-192.271, 74.94946)
+
+[node name="location3" parent="blackjack/CardSpawner/PlayerCardLocations" parent_id_path=PackedInt32Array(1142110230, 713754286) index="2" unique_id=887534132]
+position = Vector2(-103.6994, 74.94946)
+
+[node name="location4" parent="blackjack/CardSpawner/PlayerCardLocations" parent_id_path=PackedInt32Array(1142110230, 713754286) index="3" unique_id=668644040]
+position = Vector2(-15.127975, 74.94946)
+
+[node name="location5" parent="blackjack/CardSpawner/PlayerCardLocations" parent_id_path=PackedInt32Array(1142110230, 713754286) index="4" unique_id=393514234]
+position = Vector2(73.443436, 74.94946)
+
+[node name="Sprite2D" parent="blackjack/CardSpawner/DeckLocation" parent_id_path=PackedInt32Array(1142110230, 1421906043) index="0" unique_id=54726325]
+scale = Vector2(1.5, 1.5)
 
 [node name="EnemyScore" parent="blackjack/Scoreboard" parent_id_path=PackedInt32Array(1142110230, 567432969) index="0" unique_id=766997509]
+modulate = Color(1, 0, 0.059236526, 1)
+offset_left = -98.27123
+offset_top = -9.479118
+offset_right = 5.7287674
+offset_bottom = 13.520882
 metadata/_edit_use_anchors_ = true
+
+[node name="PlayerScore" parent="blackjack/Scoreboard" parent_id_path=PackedInt32Array(1142110230, 567432969) index="1" unique_id=1917024367]
+modulate = Color(1, 0.0187217, 0, 1)
+offset_left = -98.271194
+offset_top = 229.09233
+offset_right = 1.7288055
+offset_bottom = 252.09233
 
 [node name="Win_Lose" parent="blackjack/Scoreboard" parent_id_path=PackedInt32Array(1142110230, 567432969) index="2" unique_id=539831360]
 metadata/_edit_use_anchors_ = true
@@ -129,7 +180,7 @@ grow_vertical = 2
 text = "Try again"
 
 [node name="cup_root" parent="." unique_id=380623239 instance=ExtResource("7_v158k")]
-position = Vector2(-576, 324)
+position = Vector2(-648, 362)
 
 [node name="To Cup Room" type="Node2D" parent="." unique_id=1409329061 node_paths=PackedStringArray("area")]
 position = Vector2(23, 328)
@@ -141,10 +192,8 @@ area = NodePath("Area2D")
 [node name="Area2D" type="Area2D" parent="To Cup Room" unique_id=1196384589]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="To Cup Room/Area2D" unique_id=435142158]
+position = Vector2(15.780121, 39.25)
 shape = SubResource("RectangleShape2D_ldgsr")
-
-[node name="Sprite2D" type="Sprite2D" parent="To Cup Room" unique_id=1105241111]
-texture = ExtResource("8_h4fw4")
 
 [node name="To Blackjack" type="Node2D" parent="." unique_id=599886802 node_paths=PackedStringArray("area")]
 position = Vector2(-23, 328)
@@ -160,5 +209,19 @@ shape = SubResource("RectangleShape2D_ldgsr")
 
 [node name="Sprite2D" type="Sprite2D" parent="To Blackjack" unique_id=58697264]
 texture = ExtResource("8_h4fw4")
+
+[node name="main_background" type="Sprite2D" parent="." unique_id=1021998975]
+z_index = -1
+texture_filter = 1
+position = Vector2(576, 324.73752)
+scale = Vector2(3.358601, 3.3498707)
+texture = ExtResource("11_o5yvi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=488353959]
+z_index = -1
+texture_filter = 1
+position = Vector2(-576, 324.00003)
+scale = Vector2(3.9183674, 3.9272728)
+texture = ExtResource("12_rku1e")
 
 [editable path="blackjack"]
