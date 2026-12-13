@@ -5,10 +5,10 @@ extends Line2D
 
 @onready var timer := %Timer
 const start_x_pos := 974
-var start_y_pos := 245
+var start_y_pos := 345
 
 var pos_y_difference := 0
-var pos_x_difference := 61
+var pos_x_difference := 60
 
 
 #func _ready() -> void:
@@ -28,7 +28,7 @@ func update_stock_line(stock_price: float):
 	#timer.start(1)
 	
 	
-	add_point(Vector2(start_x_pos, (-4*stock_price + 345)))
+	add_point(Vector2(start_x_pos, (-4*stock_price + 445)))
 	start_y_pos += pos_y_difference
 	
 	var temp_points = self.points.duplicate()
@@ -37,7 +37,7 @@ func update_stock_line(stock_price: float):
 		temp_points[point].x -= pos_x_difference
 		
 	self.points = temp_points
-	if len(self.points) == 11:
+	if len(self.points) == 9:
 		temp_points.remove_at(0)
 		self.points = temp_points
 	

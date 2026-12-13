@@ -27,6 +27,7 @@ decay_rate = 10
 
 [node name="Buy" type="Button" parent="." unique_id=581599765]
 modulate = Color(1, 1, 1, 0)
+z_index = 3
 offset_left = -471.0
 offset_top = -283.0
 offset_right = -35.0
@@ -34,6 +35,7 @@ text = "Buy"
 
 [node name="Sell" type="Button" parent="." unique_id=939938504]
 modulate = Color(1, 1, 1, 0)
+z_index = 3
 offset_left = -466.0
 offset_top = 17.0
 offset_right = -28.0
@@ -42,6 +44,7 @@ text = "Sell"
 
 [node name="Money" type="Label" parent="." unique_id=1314938233]
 modulate = Color(0, 0, 0, 1)
+z_index = 3
 offset_left = 135.0
 offset_top = -232.0
 offset_right = 242.0
@@ -49,6 +52,7 @@ offset_bottom = -190.0
 label_settings = SubResource("LabelSettings_r8ss1")
 
 [node name="Label" type="Label" parent="." unique_id=143438910]
+z_index = 3
 offset_right = 40.0
 offset_bottom = 23.0
 
@@ -59,6 +63,7 @@ offset_right = 467.0
 offset_bottom = 280.0
 
 [node name="StockValue" type="Label" parent="." unique_id=300479062]
+z_index = 3
 offset_left = 137.0
 offset_top = -198.0
 offset_right = 268.0
@@ -67,6 +72,7 @@ label_settings = SubResource("LabelSettings_hbo2g")
 
 [node name="StockOwned" type="Label" parent="." unique_id=146435351]
 modulate = Color(0, 0, 0, 1)
+z_index = 3
 offset_left = 143.0
 offset_top = -268.0
 offset_right = 341.0
