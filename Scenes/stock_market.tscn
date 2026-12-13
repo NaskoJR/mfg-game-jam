@@ -97,3 +97,6 @@ script = ExtResource("1_r8ss1")
 unique_name_in_owner = true
 
 [node name="StockUpdateTimer" type="Timer" parent="." unique_id=1497911489]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2069499837]
+position = Vector2(632, 147)
