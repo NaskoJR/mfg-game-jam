@@ -19,7 +19,7 @@ enum GameState { SETUP, SHUFFLING, GUESSING, FINISHED }
  
 var game_state := GameState.SETUP
 var ball_cup: int
-
+var cup_timer: Timer
 signal death(cause)
  
 @onready var cups: Array[Node2D] = [$cup0, $cup1, $cup2]
@@ -119,6 +119,8 @@ func _cup_2_clicked(_area: Area2D) -> void:
 		reset_game()
 
 func reset_game():
+	
+	cup_timer.start(10 + (randi() % 4))
 	game_state = GameState.FINISHED
 	
 	# move to home positions

@@ -39,7 +39,7 @@ func enter():
 	
 	print("player value: " + str(data.player_value))
 	
-	timeout_timer.start(8)
+	timeout_timer.start(12)
 	
 	
 

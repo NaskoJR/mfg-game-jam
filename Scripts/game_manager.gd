@@ -1,6 +1,6 @@
 extends Node2D
 
-signal you_can_start_cup
+
 
 @export var blackjack_monster: Node2D
 @export var stock_market: Node2D
@@ -25,19 +25,23 @@ func _ready() -> void:
 	to_cup.switch_room_signal.connect(switch_room)
 	to_blackjack.switch_room_signal.connect(switch_room)
 	
-	cup_timer.start(10 + (randi() % 4))
+	cup_game.cup_timer = cup_timer
+	cup_timer.start(10 + (randi() % 8))
 	cup_timer.timeout.connect(start_cup_game)
 	cup_mercy_timer.timeout.connect(on_cup_timeout)
 	
+	
+
 func start_cup_game():
-	#ring bell
-	cup_mercy_timer.start(5)
+	$"ServiceBell(3a5ab72Msb)".play()
+	cup_mercy_timer.start(3)
 	
 func on_cup_timeout():
 	if sm_spawner.currrent_room == "cup_room":
 		cup_game.start_game()
 	else:
 		handle_death("cup_game")
+	
 
 
 func handle_death(cause: String):
