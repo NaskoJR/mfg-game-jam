@@ -30,7 +30,7 @@ var home_positions: Array[Vector2] = [] # for moving each cup back after the gam
 func _ready() -> void:
 	for cup in cups:
 		home_positions.append(cup.position)
-	start_game()
+	#start_game()
 
 func start_game() -> void:
 	ball_cup = randi_range(0, 2)
@@ -92,7 +92,7 @@ func _cup_0_clicked(_area: Area2D) -> void:
 			cup_sprites[0].play("REVEAL_BALL")
 		else:
 			cup_sprites[0].play("REVEAL_EMPTY")
-			death.emit("wrong cup")
+			death.emit("cup_game")
 		
 		reset_game()
 
@@ -103,7 +103,7 @@ func _cup_1_clicked(_area: Area2D) -> void:
 			cup_sprites[1].play("REVEAL_BALL")
 		else:
 			cup_sprites[1].play("REVEAL_EMPTY")
-			death.emit("wrong cup")
+			death.emit("cup_game")
 		
 		reset_game()
 
@@ -114,7 +114,7 @@ func _cup_2_clicked(_area: Area2D) -> void:
 			cup_sprites[2].play("REVEAL_BALL")
 		else:
 			cup_sprites[2].play("REVEAL_EMPTY")
-			death.emit("wrong cup")
+			death.emit("cup_game")
 		
 		reset_game()
 
