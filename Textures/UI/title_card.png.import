@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1h4xt232ijoe"
-path="res://.godot/imported/cup_up.png-0bbaa3f6154216b3f1f7d773c9804d70.ctex"
+uid="uid://dho0l4j7we02o"
+path="res://.godot/imported/title_card.png-89c59ca567527780ed63c960484fc6a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Cups/cup_up.png"
-dest_files=["res://.godot/imported/cup_up.png-0bbaa3f6154216b3f1f7d773c9804d70.ctex"]
+source_file="res://Textures/UI/title_card.png"
+dest_files=["res://.godot/imported/title_card.png-89c59ca567527780ed63c960484fc6a1.ctex"]
 
 [params]
 
