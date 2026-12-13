@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://lrhjxbuo58ep"
-path="res://.godot/imported/cup_tv.png-5777ef91494de47538e6c9298e8e18cf.ctex"
+path="res://.godot/imported/cup_tv.png-6bb38f7f585264ea64def53eba1ee7c4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/cup_tv.png"
-dest_files=["res://.godot/imported/cup_tv.png-5777ef91494de47538e6c9298e8e18cf.ctex"]
+source_file="res://Textures/UI/cup_tv.png"
+dest_files=["res://.godot/imported/cup_tv.png-6bb38f7f585264ea64def53eba1ee7c4.ctex"]
 
 [params]
 
