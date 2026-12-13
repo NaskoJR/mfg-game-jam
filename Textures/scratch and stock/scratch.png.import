@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0ncb1q5o6lob"
-path="res://.godot/imported/title card.png-fd388d52cb6a9166d308ba4a2fee8314.ctex"
+uid="uid://b1y7bcd738i21"
+path="res://.godot/imported/scratch.png-42d589cb667d5d734fde677f03320b54.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/title card.png"
-dest_files=["res://.godot/imported/title card.png-fd388d52cb6a9166d308ba4a2fee8314.ctex"]
+source_file="res://Textures/scratch and stock/scratch.png"
+dest_files=["res://.godot/imported/scratch.png-42d589cb667d5d734fde677f03320b54.ctex"]
 
 [params]
 
