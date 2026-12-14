@@ -15,6 +15,11 @@
 [ext_resource type="AudioStream" uid="uid://c8raeaedk16ab" path="res://SFX/the worst ever_final.mp3" id="14_1phco"]
 [ext_resource type="Script" uid="uid://cmwum8lc765ju" path="res://Scenes/win_screen.gd" id="14_nb51f"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_1phco"]
+font_size = 40
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_i6g32"]
 font_size = 50
 
@@ -55,6 +60,19 @@ one_shot = true
 [node name="monster" parent="." unique_id=412520518 node_paths=PackedStringArray("lose_state", "win_state") instance=ExtResource("2_wrm1d")]
 lose_state = NodePath("../blackjack/StateMachine/PlayerLostState")
 win_state = NodePath("../blackjack/StateMachine/PlayerWinState")
+
+[node name="Lives Image" type="Sprite2D" parent="monster" unique_id=267833137]
+position = Vector2(528, 242)
+scale = Vector2(0.7, 0.7)
+
+[node name="Label" type="Label" parent="monster" unique_id=754174479]
+texture_filter = 1
+offset_left = 479.0
+offset_top = 123.0
+offset_right = 587.0
+offset_bottom = 178.0
+text = "Lives:"
+label_settings = SubResource("LabelSettings_1phco")
 
 [node name="blackjack" parent="." unique_id=1142110230 instance=ExtResource("1_ebmjs")]
 position = Vector2(577.58984, 513.93536)

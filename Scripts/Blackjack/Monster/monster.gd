@@ -8,14 +8,15 @@ var stage := 0
 func _ready() -> void:
 	lose_state.lose.connect(advance)
 	win_state.win.connect(regress)
+	$"Lives Image".texture = load("res://Textures/Monster/Stage1.png")
 
 func regress():
-	stage = 0
+	stage = 1
 	
 func advance():
 	stage += 1
-	if stage >= 4:
+	if stage >= 6:
 		death.emit("monster")
 		return
 	else:
-		%Sprite2D.texture = load("res://Textures/Monster/Stage" + str(stage) + ".png")
+		$"Lives Image".texture = load("res://Textures/Monster/Stage" + str(stage) + ".png")
