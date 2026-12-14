@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cc8imwdgo0hln"]
+
+[ext_resource type="Texture2D" uid="uid://cv5h4waog2obs" path="res://Textures/UI/start_menu.png" id="1_jwbto"]
+
+[node name="Node2D" type="Node2D" unique_id=2142377151]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=389637016]
+position = Vector2(149, 87)
+texture = ExtResource("1_jwbto")
