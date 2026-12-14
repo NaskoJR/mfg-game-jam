@@ -1,9 +1,25 @@
 [gd_scene format=3 uid="uid://cc8imwdgo0hln"]
 
 [ext_resource type="Texture2D" uid="uid://cv5h4waog2obs" path="res://Textures/UI/start_menu.png" id="1_jwbto"]
+[ext_resource type="Script" uid="uid://c7flj53bj54yb" path="res://Scripts/UI/start_game_button.gd" id="2_vpdu5"]
+[ext_resource type="AudioStream" uid="uid://cwdp12hhm04e0" path="res://SFX/Fucking_Nasko_game_menu_music.mp3" id="3_v2mkm"]
 
 [node name="Node2D" type="Node2D" unique_id=2142377151]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=389637016]
-position = Vector2(149, 87)
+texture_filter = 1
+position = Vector2(576, 324.50003)
+scale = Vector2(3.9047618, 3.9090912)
 texture = ExtResource("1_jwbto")
+
+[node name="Button" type="Button" parent="." unique_id=1747578482]
+modulate = Color(1, 1, 1, 0)
+offset_left = 35.0
+offset_top = 473.0
+offset_right = 309.0
+offset_bottom = 628.0
+script = ExtResource("2_vpdu5")
+
+[node name="FuckingNaskoGameMenuMusic" type="AudioStreamPlayer" parent="." unique_id=441861263]
+stream = ExtResource("3_v2mkm")
+autoplay = true
