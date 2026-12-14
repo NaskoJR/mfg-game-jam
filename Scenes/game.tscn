@@ -17,10 +17,15 @@
 [sub_resource type="LabelSettings" id="LabelSettings_i6g32"]
 font_size = 50
 
+[sub_resource type="LabelSettings" id="LabelSettings_rfjv2"]
+font_size = 45
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ldgsr"]
 size = Vector2(596.0993, 119.5)
 
-[node name="game_manager" type="Node2D" unique_id=1365709050 node_paths=PackedStringArray("blackjack_monster", "stock_market", "sm_spawner", "cam", "death_ui", "to_cup", "to_blackjack", "cup_timer", "cup_mercy_timer", "cup_game")]
+[node name="game_manager" type="Node2D" unique_id=1365709050 node_paths=PackedStringArray("blackjack_monster", "stock_market", "sm_spawner", "cam", "death_ui", "to_cup", "to_blackjack", "cup_timer", "cup_mercy_timer", "cup_game", "death_text")]
 script = ExtResource("1_qxrlw")
 blackjack_monster = NodePath("monster")
 stock_market = NodePath("StockMarket")
@@ -32,6 +37,7 @@ to_blackjack = NodePath("To Blackjack")
 cup_timer = NodePath("Cup Timer")
 cup_mercy_timer = NodePath("Cup Mercy Timer")
 cup_game = NodePath("cup_root")
+death_text = NodePath("Death Screen/Label3")
 
 [node name="Cup Timer" type="Timer" parent="." unique_id=2067594874]
 one_shot = true
@@ -188,6 +194,16 @@ offset_bottom = 165.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Try again"
+
+[node name="Label3" type="Label" parent="Death Screen" unique_id=964442941]
+z_index = 1
+layout_mode = 0
+offset_left = -137.0
+offset_top = -141.0
+offset_right = 22.0
+offset_bottom = -72.0
+text = "Cause:"
+label_settings = SubResource("LabelSettings_rfjv2")
 
 [node name="cup_root" parent="." unique_id=380623239 instance=ExtResource("7_v158k")]
 position = Vector2(-648, 362)

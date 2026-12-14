@@ -13,6 +13,7 @@ extends Node2D
 @export var cup_timer: Timer
 @export var cup_mercy_timer: Timer
 @export var cup_game: Node2D
+@export var death_text: Label
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
@@ -45,16 +46,20 @@ func on_cup_timeout():
 
 
 func handle_death(cause: String):
+	var human_cause: String
 	match cause:
 		"monster":
 			print("Youd be slimed rn")
+			human_cause = "Blackjack"
 		"stock":
 			print("yep shouldve died by stock monster")
+			human_cause = "Stock market"
 			#play animation player jumpscare
 		"cup_game":
+			human_cause = "Cup Game"
 			print("Cup game loss")
 	death_ui.spawn_death_screen(cam.global_position)
-	
+	death_text.text = "Cause: " + human_cause
 	sm_spawner.disable()
 	get_tree().paused = true
 
