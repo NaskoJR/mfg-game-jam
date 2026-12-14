@@ -14,11 +14,16 @@ extends Node2D
 @export var cup_mercy_timer: Timer
 @export var cup_game: Node2D
 @export var death_text: Label
+@export var game_end_timer: Timer
+
+@export var win_ui: Control
 
 func _ready() -> void:
+	
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	sm_spawner.spawn_object = stock_market
 	
+	game_end_timer.timeout.connect(win_game)
 	blackjack_monster.death.connect(handle_death)
 	stock_market.death.connect(handle_death)
 	cup_game.death.connect(handle_death)
@@ -31,7 +36,12 @@ func _ready() -> void:
 	cup_timer.timeout.connect(start_cup_game)
 	cup_mercy_timer.timeout.connect(on_cup_timeout)
 	
-	
+	game_end_timer.start(104)
+
+func win_game():
+	win_ui.spawn_win_screen(cam.global_position)
+	sm_spawner.disable()
+	get_tree().paused = true
 
 func start_cup_game():
 	$"ServiceBell(3a5ab72Msb)".play()
